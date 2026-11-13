@@ -697,25 +697,24 @@ HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" link >/dev/null 2>&1
 # K1: 全绿 → exit 0 + 无 [FAIL]
 DOC=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1); DRC=$?
 { [ $DRC -eq 0 ] && ! echo "$DOC" | grep -q '\[FAIL\]'; } && ok "K: doctor 全绿（exit0 + 无 FAIL）" || bad "K: doctor 全绿" "(rc=$DRC; $(echo "$DOC" | grep '\[FAIL\]' | tr '\n' ';'))"
-# K5: 未挂载 → WARN（不 FAIL：内核不依赖任何 harness 照样跑；但必须可见，
-#     否则「Claude 侧会话既不回流也不注入」是静默的——这正是 2026-08-12～09-22 的实际状态）
-{ echo "$DOC" | grep -q '6. Claude hooks 挂载确认' && echo "$DOC" | grep -q '未挂载'; } \
-  && ok "K: 未挂载 Claude hooks 报 WARN" || bad "K: 未挂载判定失效" "(doctor 第 6 项: $(echo "$DOC" | grep '6\. Claude'))"
-# K6: 挂齐三件套且 command 指向本仓库 → PASS
+# K5: 未挂载 → PASS「已退役」（2026-11-13 Claude Code 不再接入 evo，预期状态改为无挂载）
+{ echo "$DOC" | grep -q '6. Claude hooks 退役确认' && echo "$DOC" | grep -q '已退役'; } \
+  && ok "K: 未挂载 Claude hooks 报 PASS（已退役）" || bad "K: 退役判定失效" "(doctor 第 6 项: $(echo "$DOC" | grep '6\. Claude'))"
+# K6: 挂齐三件套 → 现在属**残留挂载**，须 WARN（宣布退役却还在写库/注入是静默矛盾，必须可见）
 cat > "$KHOME/.claude/settings.json" << JSON
 {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"$KROOT/bin/evo hook-recall","timeout":8}]}],"SessionEnd":[{"hooks":[{"type":"command","command":"$KROOT/bin/evo hook-session-end","timeout":5}]}],"PreToolUse":[{"matcher":"Bash|Write|Edit","hooks":[{"type":"command","command":"$KROOT/bin/evo hook-guard","timeout":5}]}]}}
 JSON
 DOC5=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1)
-{ echo "$DOC5" | grep -q '6. Claude hooks 挂载确认.*三件套已挂载'; } \
-  && ok "K: 三件套挂齐报 PASS" || bad "K: 挂载判定失效" "(实得: $(echo "$DOC5" | grep '6\. Claude'))"
-# K6b: 挂载指向别的仓库 → WARN（换仓库位置 / 多副本时最易踩的静默错：挂载还在，写的是另一份库）
+{ echo "$DOC5" | grep -q '6. Claude hooks 退役确认.*但仍挂载'; } \
+  && ok "K: 残留挂载报 WARN" || bad "K: 残留挂载判定失效" "(实得: $(echo "$DOC5" | grep '6\. Claude'))"
+# K6b: 残留挂载指向别的仓库 → WARN（换仓库位置 / 多副本时最易踩的静默错：挂载还在，写的是另一份库）
 cat > "$KHOME/.claude/settings.json" << JSON
 {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"/nonexistent/other-evo/bin/evo hook-recall","timeout":8}]}],"SessionEnd":[{"hooks":[{"type":"command","command":"/nonexistent/other-evo/bin/evo hook-session-end","timeout":5}]}],"PreToolUse":[{"matcher":"Bash|Write|Edit","hooks":[{"type":"command","command":"/nonexistent/other-evo/bin/evo hook-guard","timeout":5}]}]}}
 JSON
 DOC5B=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1)
 { echo "$DOC5B" | grep -q '指向非本仓库路径'; } \
-  && ok "K: 挂载指向他处报 WARN" || bad "K: 路径漂移检测失效" "(实得: $(echo "$DOC5B" | grep '6\. Claude'))"
-# K6c: 缺一件 → WARN（部分挂载）
+  && ok "K: 残留挂载指向他处报 WARN" || bad "K: 路径漂移检测失效" "(实得: $(echo "$DOC5B" | grep '6\. Claude'))"
+# K6c: 缺一件 → WARN（残留部分挂载）
 cat > "$KHOME/.claude/settings.json" << JSON
 {"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"$KROOT/bin/evo hook-recall","timeout":8}]}]}}
 JSON

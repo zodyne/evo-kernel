@@ -1,15 +1,16 @@
 # K0a primer（常驻背景块）
 
-> **权威副本**。安装到 `~/.claude/CLAUDE.md` 与 `~/AGENTS.md`（**双 harness**）。
+> **权威副本**。安装到 `~/AGENTS.md`（pi 唯一安装点；`~/.claude/CLAUDE.md` 自 2026-11-13
+> Claude Code 退役后**不再是**安装点，见下方退役段）。
 > 2026-09-14 订正：**pi 已真实回归，作为主力 harness**（日常会话在 pi；本文件下方的
 > 知识检索协议即 2026-09-12 改写的「pi 实况版」）。
 > 「pi 已于 2026-08 退役」对应的是 2026-08-12 的一次**正式退役**（留档
 > `ops/archive/pi-retired-2026-08-12/`），但该决定**已被推翻**——
 > 那是已失效的旧状态，**不是临时回归**，后续不要把 pi 当过渡态处理。
-> doctor 第 17 项比对两处与本文件是否一致——改这里要重装，改那边要同步回来。
+> doctor 第 17 项比对安装点与本文件是否一致——改这里要重装，改那边要同步回来。
 > 安装：`evo primer --install`
 >
-> **`review_after: 2026-09-25`（60d）**。设计 §8.2#1 点名的头号失败模式是
+> **`review_after: 2027-02-13`（90d）**。设计 §8.2#1 点名的头号失败模式是
 > "primer 变陈旧、常驻错误前提"——过期即复核，别让它带着旧事实进每一次对话。
 > 内容依据（2026-07-27 实测）：库内 domain 分布 + session-refs 的项目路径统计，
 > 不是凭印象写的。
@@ -18,7 +19,7 @@
 ## 用户画像与活跃领域
 
 > 常驻背景，用于准确理解请求意图。经验库在 `~/Dev/evo-kernel`（`evo recall` 检索）。
-> 本块 review_after 2026-09-25，过期请复核后再依赖。
+> 本块 review_after 2027-02-13，过期请复核后再依赖。
 
 **画幅**：个人单用户 · 单机 macOS · **双 harness（pi 主力 + Claude Code）** · 中文交流。
 
@@ -31,17 +32,21 @@
   `before_agent_start`→`hook-recall`（recall.jsonl）、`tool_call`→`guard`（guard-hits.jsonl，
   两条规则均为 warn 观察期、非 block）、`session_shutdown`→`hook-session-end`
   （session-refs.jsonl，`harness:"pi"` 标注正确）。
-  **Claude Code 已重新接入（2026-09-22）**：三件套挂 `~/.claude/settings.json`
-  （`UserPromptSubmit`→`hook-recall` / `SessionEnd`→`hook-session-end` /
-  `PreToolUse`（Bash|Write|Edit）→`hook-guard`），command 指向 `~/Dev/evo-kernel/bin/evo`。
-  接入前（2026-08-12 起）Claude 侧会话既不回流经验也得不到注入，积压了
-  **122 条不可蒸馏的 claude 登记**（transcript 已被清理期删掉或早写成哨兵）——
-  即「有意不接入」期间的代价，别再把这段历史误盘成「半个 harness 失效」。
-  doctor 第 6 项已从「已退役确认」改为「**挂载确认**」：三件套齐且指向本仓库 → PASS，
-  未挂/缺件/指向他处 → WARN（内核不依赖 harness 也能跑，故不 FAIL，但必须可见）。
+  **Claude Code 已于 2026-11-13 退役**（用户口径「移除 evo-kernel 接入 claude」）：
+  三条 hook（`UserPromptSubmit`→`hook-recall` / `SessionEnd`→`hook-session-end` /
+  `PreToolUse`→`hook-guard`）从 `~/.claude/settings.json` 整段摘除，连带清掉了另外两条
+  更隐蔽的注入/回写通道 —— `~/.claude.json` 里 project 级 `evo-kernel` MCP（`brain/evo-mcp.py`）
+  与 `~/.claude/CLAUDE.md` 的 evo 使用段 + primer 块。**primer 安装点随之只剩 `~/AGENTS.md`**：
+  留着就等于继续往 Claude 会话灌已退役设计的错误前提。
+  doctor 第 6 项从「挂载确认」翻回「**退役确认**」：无挂载 → PASS，残留挂载（含指向他处）→ WARN。
+  存续件与恢复步骤在 `ops/integrations/claude-evo-hooks/`。
+  沿革：2026-08-12 pi 退役 → 2026-09-22 Claude 接入 → 2026-11-13 Claude 再退役。
+  2026-09-22~11-13 这段接入期积压的 claude 登记里，**122 条早期批次 + 2026-11-13 清会话后
+  缺 transcript 的全部批次**都不再可蒸馏 —— 这是「有意不接入 / 主动删历史」的账面代价，
+  别把它误盘成「半个 harness 失效」。
   **Hermes 侧已于 2026-09-18 退役**（用户口径「摘掉 evo↔hermes hooks」）：三件套从
   `~/.hermes/config.yaml` 摘除，hermes 会话同样不再回流、不再注入、不再走 guard。
-  即现**pi + Claude Code 两个 harness 接入 evo**。退役原因：实测 hook 在蒸馏路径上本就被
+  即现**只有 pi 一个 harness 接入 evo**。退役原因：实测 hook 在蒸馏路径上本就被
   `EVO_DRIVER=1` + prompt 哨兵短路（本轮 47 个蒸馏会话在 recall.jsonl 里 0 行），
   对速度无收益；真正的成本在模型思考块（12–43KB 思考/次调用，43KB÷126 字符 = 340 倍）。
   恢复办法写在 config.yaml 被注释掉的那段旁边（三步，含 copies 回 `~/.hermes/agent-hooks/`）。

@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/zodyne/Dev/evo-kernel/bin/evo hook-recall",
+            "timeout": 8
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/zodyne/Dev/evo-kernel/bin/evo hook-session-end",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/zodyne/Dev/evo-kernel/bin/evo hook-guard",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
