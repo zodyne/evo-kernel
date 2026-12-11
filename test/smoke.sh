@@ -308,6 +308,17 @@ t "solidify 缺参数提示"    "usage" $EVO solidify
 t "solidify 无matcher拒绝" "matcher" $EVO solidify --id arxiv-api-rate-limit --to hook
 t "demote 未知条目"        "✗" $EVO demote --id not-exist --to archive
 t "curate 缺字段拒绝"      "✗" bash -c "printf -- '---\nid: bad\n---\nx\n' > $TMP/bad.md && $EVO curate --file $TMP/bad.md --to lessons"
+# §4.3 敏感信息门：**只看值、不看键名**。2026-12-11 实测：旧式 /(api[_-]?key|secret|password|token)\s*[:=]/
+# 在 232 条真实提案上误报 9 条，命中全是变量名/占位/打码值（`PRIVATE-TOKEN: $T`、`password=***`、
+# `NOVASKY_API_KEY=`、`api_key = "…"`）。真泄露是值不是名字，所以两个方向都要锁死：
+# 真凭据字面量必须拒（不能为了少误报把门拆了），`$VAR`/打码值必须过（否则只能改写证据原文）。
+SENS="---\nid: zz-sens\ntype: lesson\nstatus: candidate\ntriggers: [a,b,c]\n---\n"
+printf -- "${SENS}password=Hunter2Hunter2\n" > "$TMP/sens-real.md"
+t "curate 拒真凭据字面量"   "✗" $EVO curate --file "$TMP/sens-real.md" --to lessons
+printf -- "${SENS}header 写 \`PRIVATE-TOKEN: \$T\` 与 password=*** （值在 .env）\n" > "$TMP/sens-var.md"
+t "curate 放行 \$VAR / 打码值" "zz-sens" $EVO curate --file "$TMP/sens-var.md" --to lessons
+printf -- "${SENS}ssh 192.168.43.179 'echo ok'\n" > "$TMP/sens-ip.md"
+t "curate 拒内网 IPv4 字面量" "✗" $EVO curate --file "$TMP/sens-ip.md" --to lessons
 # 状态机：curate 到 validated 区必须置 status: validated（SCHEMA 状态机节）。
 # 不改写的话 status 与所在区脱节，reflect 的 by-status 统计与 audit 状态规则读到假数据。
 printf -- '---\nid: zz-status-probe\ntype: lesson\nstatus: candidate\ntriggers: ["状态机探针"]\n---\n正文\n' > "$TMP/statusprobe.md"

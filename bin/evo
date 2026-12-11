@@ -53,6 +53,20 @@ const ROOT = process.env.EVO_ROOT || path.resolve(__dirname, '..');
 const SCAN_DIRS = ['inbox', 'lessons', 'facts', 'episodes', 'playbook', 'principles'];
 const RECALL_DIRS = ['playbook', 'facts', 'episodes', 'principles']; // I2: inbox/lessons 永不注入
 
+// §4.3 敏感信息红线——也供 curate 与 solidify 共用（两处各写一套会飘）。
+// **凭据侧只看值，不看键名**：2026-12-11 实测旧式 /(api[_-]?key|secret|password|token)\s*[:=]/
+// 在 232 条提案上误报 9 条，命中全是「变量名 / 占位 / 打码值」——`x-api-key: $GPTEAMS_API_KEY`、
+// `password=***`、`NOVASKY_API_KEY=`（值在 .env）、`api_key = "…"`（讲扫描器的反例）、
+// `PRIVATE-TOKEN: $T`。真正的泄露是值不是名字，所以要求右值出现 ≥12 位的凭据样式字面量；
+// `$VAR`、`***`、`…`、`<占位>` 都不算。
+// **IPv4 侧不放宽**：内网地址与「章节号 2.2.1.1 / 版本号 26.8.3.1」在词法上不可区分，
+// 只能入库前改写（2026-12-11 已知 2 条这类误报，属可接受代价）。
+const SECRET_VALUE_RE = /(api[_-]?key|secret|password|token)\s*[:=]\s*["']?[A-Za-z0-9_\-.]{12,}/i;
+const IPV4_LITERAL_RE = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/;
+function looksSensitive(text) {
+  return SECRET_VALUE_RE.test(text) || IPV4_LITERAL_RE.test(text);
+}
+
 const LOG_DIR = path.join(ROOT, 'ops/log');
 const RECALL_LOG = path.join(LOG_DIR, 'recall.jsonl');
 const RECONCILE_LOG = path.join(LOG_DIR, 'reconcile.jsonl'); // I4 计数单点写
@@ -970,7 +984,7 @@ const cmds = {
     const missing = ['id', 'type', 'status', 'triggers'].filter((k) => !data[k] || (Array.isArray(data[k]) && !data[k].length));
     if (missing.length) return `✗ 提案缺字段: ${missing.join(', ')}（按 SCHEMA.md 补齐）`;
     // §2.8 检查清单 (b)：敏感信息（凭据/密钥/内网/PII；脱敏责任在入库人审，I3）
-    if (/(api[_-]?key|secret|password|token)\s*[:=]/i.test(srcText) || /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/.test(srcText)) {
+    if (looksSensitive(srcText)) {
       return `✗ 疑似敏感信息（凭据/密钥/内网地址）→ 入库前脱敏（§4.3）`;
     }
     // §2.8 检查清单 (c)：指令样内容审查（须陈述经验，不得含面向未来 agent 的祈使式指令，§4.5）
@@ -1581,7 +1595,7 @@ const cmds = {
       const body = fs.readFileSync(e._path, 'utf8').replace(FM_RE, '').trim();
       // §4.3 solidify 复核敏感红线（暴露面升级到 skill，跨 harness 物理共享）
       const fullText = fs.readFileSync(e._path, 'utf8');
-      if (/(api[_-]?key|secret|password|token)\s*[:=]/i.test(fullText) || /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/.test(fullText))
+      if (looksSensitive(fullText))
         return `✗ 疑似敏感信息（固化升级暴露面）→ 脱敏后再 solidify（§4.3）`;
       fs.writeFileSync(path.join(dir, 'SKILL.md'),
         `---\nname: ${slug}\ndescription: ${desc.slice(0, 120)}\n---\n\n${body}\n\n> 固化自经验 \`${id}\`（${e._zone}，helpful ${(e.evidence || {}).helpful || 0}）· ${new Date().toISOString().slice(0, 10)} · 原条目归档于 ops/archive/\n`);
