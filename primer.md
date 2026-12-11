@@ -55,7 +55,9 @@
   实测量级差异很大 —— 一条 88KB 会话 pi 耗时 **1m33s**、产出 2 条提案，
   而 hermes 同量级要 2–27 分钟（成本全在模型思考块：12–43KB 思考/次调用）。
   pi 侧带全套隔离旗标 `-ne -nc -ns -np --no-session -a`（不加载 evo 扩展/上下文文件/skill/模板）。
-- `~/Dev/suc221-pointcloud-2.0` —— 无人机避障雷达技术研究（原代号 UCM221，现名 SUC221）。
+- `~/Dev/suc221` —— 无人机避障雷达技术研究（原代号 UCM221，现名 SUC221）。
+  2026-12-09 已把散落的 suc221/ucm221 目录整合为统一目录：`doa/`、`pointcloud/pcf_bundle_v2/`（活跃主线，含生产固件）、
+  `pointcloud/2.0/`（冻结前身）、`track/`、`cfar/`、`docs/`、`archive/`（旧固件克隆）。
   雷达信号处理：CFAR、测角/DOA、点云、航迹；C 核心 + FreeRTOS + ARM 移植。
 - `~/Dev/algommw` —— 算法中间件。
 
