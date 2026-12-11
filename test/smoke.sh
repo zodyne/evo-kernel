@@ -758,11 +758,22 @@ DOC19=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1)
 # （见 playbook/substring-matcher-cannot-tell-exec-from-mention）。判据已收紧到**录制画面特征**
 # （行首横幅 / ❯ / ⏺ / 带尖括号的 `<local-command-caveat>`），此条守住「裸词不算」。
 printf '%%s\n' '写文档时提到 local-command-caveat 这个裸词、以及 vpn-shell 这个文件名' > "$KROOT/zz_doc_probe.md"
+# 第三次自命中（2026-12-11）：记录判据的 lesson 里有一张「裸词 vs 带尖括号标签」对照表，
+# 表里并排写着 <local-command-caveat>，于是文档又把判据触发了。判据已锚到行首 —— 此夹具
+# 守住「行内/表格里出现标签形态不算」，紧接的 K19c 守住「行首出现仍要检出」。
+printf '%s\n' '| `local-command-caveat`（裸词） | `<local-command-caveat>`（行内标签形态） |' >> "$KROOT/zz_doc_probe.md"
 ( cd "$KROOT" && git add -f zz_doc_probe.md >/dev/null 2>&1 )
 DOC19B=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1)
 { echo "$DOC19B" | grep -q '[PASS].*19\. 无 prompt 明文录制'; } \
-  && ok "K: 文档提到裸词不误报（§4.4 判据打画面不打说法）" || bad "K: §4.4 判据误报文档" "(实得: $(echo "$DOC19B" | grep '19\.'))"
+  && ok "K: 文档提到裸词/行内标签不误报（§4.4 打画面不打说法）" || bad "K: §4.4 判据误报文档" "(实得: $(echo "$DOC19B" | grep '19\.'))"
 ( cd "$KROOT" && git rm -q --cached --ignore-unmatch zz_doc_probe.md >/dev/null 2>&1 ); rm -f "$KROOT/zz_doc_probe.md"
+# K19c: 锚行首不能把检出能力也锚掉 —— 行首的标签形态必须仍然 FAIL
+printf '%s\n' '<local-command-caveat>' '正文' > "$KROOT/zz_caveat_probe.md"
+( cd "$KROOT" && git add -f zz_caveat_probe.md >/dev/null 2>&1 )
+DOC19C=$(HOME="$KHOME" EVO_ROOT="$KROOT" "$SRC/bin/evo" doctor 2>&1)
+{ echo "$DOC19C" | grep -q '\[FAIL\].*19\. 无 prompt 明文录制'; } \
+  && ok "K: 行首 caveat 标签仍检出（锚定没削弱检出）" || bad "K: 锚定后漏检" "(实得: $(echo "$DOC19C" | grep '19\.'))"
+( cd "$KROOT" && git rm -q --cached --ignore-unmatch zz_caveat_probe.md >/dev/null 2>&1 ); rm -f "$KROOT/zz_caveat_probe.md"
 printf '{}' > "$KHOME/.claude/settings.json"
 # K7: 蒸馏驱动器装载检查 —— 未装载时覆盖率不再增长，而此前没有任何信号：
 # 2026-09 实测停了 20 天无人发现，覆盖率冻在 8% 还被归因为「纪律问题」。

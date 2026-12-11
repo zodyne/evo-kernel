@@ -1857,10 +1857,15 @@ const cmds = {
     //     box-drawing 横幅 / ❯ / ⏺ 都是**行首**的终端画面字符（文档里几乎不可能行首出现），
     //     而 caveat 那一支改成**带尖括号的标签** `<local-command-caveat>`（录制里是 XML 标签，
     //     文档里通常只写裸词）。这样打的是「画面」，不是「说法」。
+    //     ⚠ **第三次自命中（2026-12-11）**：`lessons/2026-09-22-gate-self-hit-…md` 里有一张
+    //     「裸词 vs 带尖括号标签」的对照表，表里并排写着 `<local-command-caveat>` —— 于是
+    //     记录**判据本身**的条目又把判据触发了。修法沿用同一条原则：四支全部锚到**行首**
+    //     （`^<local-command-caveat>`）。真实录制里该标签是行首的 XML 行；文章里出现它总在
+    //     表格/句子中间。锚定后既保住检出（K19c 用行首夹具守着），又不误伤讨论它的文档（K19b）。
     let h19 = 'PASS', d19 = '未发现 prompt 明文录制';
     try {
       const out = execSync(
-        "git grep -l -E '^╭─── Claude Code v|^❯ |^⏺ |<local-command-caveat>' -- . ':!bin/evo' ':!test/smoke.sh' 2>/dev/null || true",
+        "git grep -l -E '^╭─── Claude Code v|^❯ |^⏺ |^<local-command-caveat>' -- . ':!bin/evo' ':!test/smoke.sh' 2>/dev/null || true",
         { cwd: ROOT, stdio: 'pipe' }
       ).toString().trim();
       if (out) {
