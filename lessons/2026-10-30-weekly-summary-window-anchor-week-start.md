@@ -12,7 +12,7 @@ triggers:
   - "用 date -v-7d 或 date -d '7 days ago' 推算『本周』起点"
 created: 2026-10-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:dd2ff608-0219-4d47-b14f-caedd8e03118
 last_verified: 2026-10-30
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - '改了导言区后要确认两遍 xelatex 都 rc=0'
 created: 2026-10-16
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4430c1be-bb9b-4952-aad9-3141408620e1
 last_verified: 2026-10-16
 superseded_by: null

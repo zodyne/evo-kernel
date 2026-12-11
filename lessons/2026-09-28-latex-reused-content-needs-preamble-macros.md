@@ -12,7 +12,7 @@ triggers:
   - '同一宏名在新旧文档里大小写不一（\Rnum vs \RNum）导致未定义（失败信号）'
 created: 2026-09-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:b50b7013-806a-4d2c-bcba-f585ac738de5
 last_verified: 2026-09-28
 superseded_by: null

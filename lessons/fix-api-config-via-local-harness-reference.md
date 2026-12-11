@@ -12,7 +12,7 @@ triggers:
   - "改代码试错之前想先分钟级验证端点+鉴权"
 created: 2026-07-29
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:0fe7c2be-cdd2-41a5-be17-e2cd31fe1740
 last_verified: 2026-07-29
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "升级 node 后某个全局 CLI 莫名坏掉，怀疑原生模块 ABI 不兼容（失败信号）"
 created: 2026-08-05
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fcfa6-e103-7cb4-991a-ac3e8d341a5c
 last_verified: 2026-08-05
 superseded_by: null

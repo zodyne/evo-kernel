@@ -13,7 +13,7 @@ triggers:
   - "最近邻配对后配对数少于预期或直接抛异常"
 created: 2026-08-14
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:c424c6bb-68ab-4f04-8c1a-0a16703c638b
 last_verified: 2026-08-14
 superseded_by: null

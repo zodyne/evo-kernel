@@ -12,7 +12,7 @@ triggers:
   - "性能优化清单里把「预计算表」排在前几位，却没有实测数据支撑"
 created: 2026-11-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:1740d764-15ad-4a03-8df0-f6490be3fb0a
 last_verified: 2026-11-02
 superseded_by: null

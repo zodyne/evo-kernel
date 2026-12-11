@@ -12,7 +12,7 @@ triggers:
   - "规划把凭据文件内容带进工具输出 / transcript 的操作，想先知道会不会被拦"
 created: 2026-10-13
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:43ab4588-4cb1-41ac-a718-a8eda90ba2fa
 last_verified: 2026-10-13
 superseded_by: null

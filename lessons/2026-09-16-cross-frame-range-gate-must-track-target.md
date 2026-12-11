@@ -12,7 +12,7 @@ triggers:
   - "仿真帧周期与真实雷达不一致导致点云看不出运动"
 created: 2026-09-16
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-09-16-07-58-55-056-w626
 last_verified: 2026-09-16
 superseded_by: null

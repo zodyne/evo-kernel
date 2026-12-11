@@ -12,7 +12,7 @@ triggers:
   - "搜到的只有注释或调用点、没有定义行（失败信号：报告写成『该文件里没有这个结构体』）"
 created: 2026-11-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:47388cbd-d681-4337-8789-73e3948277ba
 last_verified: 2026-11-02
 superseded_by: null

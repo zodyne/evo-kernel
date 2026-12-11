@@ -12,7 +12,7 @@ triggers:
   - "相干源场景 MUSIC 谱峰数不对或噪声子空间维数被压没"
 created: 2026-08-11
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:pi-design-review.t-002
 last_verified: 2026-08-11
 superseded_by: null

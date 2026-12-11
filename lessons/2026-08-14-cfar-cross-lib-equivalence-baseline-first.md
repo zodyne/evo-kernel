@@ -13,7 +13,7 @@ triggers:
   - "默认 Intersection vs 1D 距离扫描：检测统计量和扫描维度同时不同（反例）"
 created: 2026-08-14
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-08-14-04-40-27-716-mbt5
 last_verified: 2026-08-14
 superseded_by: null

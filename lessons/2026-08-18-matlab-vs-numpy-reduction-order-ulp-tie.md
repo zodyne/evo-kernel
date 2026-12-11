@@ -13,7 +13,7 @@ triggers:
   - "MATLAB sum 顺序求和 vs numpy 归约成对求和"
 created: 2026-08-18
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-08-18-21-59-04-668-k45z
 last_verified: 2026-08-18
 superseded_by: null

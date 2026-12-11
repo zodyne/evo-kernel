@@ -12,7 +12,7 @@ triggers:
   - "要在多条 Bash 命令之间保持同一工作目录"
 created: 2026-09-24
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:65149f3f-70e5-4a69-9be8-b0cfb5892785
 last_verified: 2026-09-24
 superseded_by: null

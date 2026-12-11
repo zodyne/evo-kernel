@@ -13,7 +13,7 @@ triggers:
   - "Bash 调用被拦后想原样重发同一条含 for 循环的命令（失败信号）"
 created: 2026-09-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:ab5b1012-be50-422a-b9b7-8e4accb23fa4
 last_verified: 2026-09-30
 superseded_by: null

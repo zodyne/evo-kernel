@@ -13,7 +13,7 @@ triggers:
   - "要按参数扫描结论调整 tracker 默认门限前，核对帧数是否覆盖目标完整生命周期"
 created: 2026-10-11
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4da3e621-ec15-4a02-a2a2-a6a830a9a270
 last_verified: 2026-10-11
 superseded_by: null

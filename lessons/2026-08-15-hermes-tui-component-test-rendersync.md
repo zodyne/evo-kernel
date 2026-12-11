@@ -12,7 +12,7 @@ triggers:
   - "审查/新增 src/__tests__/ 下的 *.test.tsx"
 created: 2026-08-15
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4659d364-dabe-409a-b11c-258b78db277c
 last_verified: 2026-08-15
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "仓库根目录新增了临时/敏感文件，准备收工前"
 created: 2026-07-29
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fadd9-8a08-71ac-a7ec-763d06fbfb08
 last_verified: 2026-07-29
 superseded_by: null

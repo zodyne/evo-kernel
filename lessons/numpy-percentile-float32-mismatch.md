@@ -12,7 +12,7 @@ triggers:
   - 跨语言数值一致性验证里分位数/百分位系统性地差最后几位
 created: 2026-08-01
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:da720f38-036f-42ec-820d-ce8538a4fc1f
 last_verified: 2026-08-01
 superseded_by: null

@@ -1,21 +1,24 @@
 # Evo-Kernel
 
-个人「经验治理与固化层」内核：纯文件 + git 存储，Node CLI（`evo`），当前由 **pi + Claude Code 两个 harness** 接入。
+个人「经验治理与固化层」内核：纯文件 + git 存储，Node CLI（`evo`），**当前只有 pi 一个 harness 接入**。
 
-> **harness 接入现状（2026-09-22）**：
-> - **pi**：已接（`~/.pi/agent/extensions/evo-kernel.ts`，三个事件）。
-> - **Claude Code**：**已接（2026-09-22 恢复）** —— 三件套挂 `~/.claude/settings.json`
->   （`UserPromptSubmit`→`hook-recall` / `SessionEnd`→`hook-session-end` /
->   `PreToolUse`(Bash|Write|Edit)→`hook-guard`），command 指向本仓库 `bin/evo`。
->   此前（2026-08-12 起）为「有意不接入」，代价是**积压 122 条不可蒸馏的 claude 登记**
->   （transcript 被清理期删掉或早写成哨兵）——恢复办法见下方 SETUP 第 3 步。
->   `doctor` 第 6 项即此状态的判据：**挂载确认**（齐+指向本仓库→PASS；未挂/缺件/指向他处→WARN）。
-> - **Hermes**：**已与 evo 彻底脱钩**（用户口径），两处都断：
->   ① hooks 三件套从 `~/.hermes/config.yaml` 摘除（恢复办法写在被注释掉的段旁，三步）；
->   ② **蒸馏执行器从 hermes 换成 pi** —— 否则 evo 的后台飞轮仍跑在 hermes 运行时里。
->   随之删除 doctor 第 7/16 两项检查（编号留空不回收），`ops/integrations/hermes-evo-hooks/`
->   降级为纯存档（不再有任何检查读它）。`bin/evo` 里仅保留 slice 对 hermes 导出**格式**的支持
->   （历史数据需要解析，非运行时耦合）。
+> **harness 接入现状（2026-12-11）**：`doctor` 第 6 项是判据 —— **无挂载 → PASS**（退役确认），
+> 残留挂载（含指向他处）→ WARN。
+> - **pi**：已接（`~/.pi/agent/extensions/evo-kernel.ts`，`before_agent_start` / `tool_call` /
+>   `session_shutdown` 三个事件）。
+> - **Claude Code**：**已于 2026-11-13 退役**（用户口径「移除 evo-kernel 接入 claude」）。三件套
+>   （`UserPromptSubmit`/`SessionEnd`/`PreToolUse`）从 `~/.claude/settings.json` 整段摘除，连带清掉
+>   `~/.claude.json` 的 project 级 `evo-kernel` MCP 与 `~/.claude/CLAUDE.md` 的 evo 段 —— 后者留着
+>   就是继续往 Claude 会话灌已退役设计的错误前提。沿革：2026-08-12 pi 退役 → 2026-09-22 Claude 接入
+>   → 2026-11-13 Claude 再退役。存续件与恢复步骤见 `ops/integrations/claude-evo-hooks/`。
+>   接入期积压的登记（早期 **122 条** + 2026-11-13 清会话后缺 transcript 的全部批次）不再可蒸馏 ——
+>   这是「有意不接入 / 主动删历史」的账面代价，别误盘成「半个 harness 失效」。
+> - **Hermes**：2026-09-18 与 evo 彻底脱钩，两处都断：① hooks 三件套从 `~/.hermes/config.yaml` 摘除
+>   （恢复办法写在被注释掉的段旁，三步）；② **蒸馏执行器从 hermes 换成 pi**，否则后台飞轮仍跑在
+>   hermes 运行时里。doctor 第 7/16 两项随之删除（编号留空不回收），`ops/integrations/hermes-evo-hooks/`
+>   降级为纯存档。`bin/evo` 仅保留 slice 对 hermes 导出**格式**的支持（历史数据要解析，非运行时耦合）。
+>   退役原因：hook 在蒸馏路径上本就被 `EVO_DRIVER=1` + prompt 哨兵短路，对速度无收益；
+>   真正成本在模型思考块（12–43KB/次调用）。
 >
 > 换执行器的实测量级差异：一条 88KB 会话 pi 用 **1m33s** / 产出 2 条提案；hermes 同量级
 > 2–27 分钟。差别来自隔离旗标（`-ne -nc -ns -np`）把上下文剥到最瘦 —— hermes 的系统提示/

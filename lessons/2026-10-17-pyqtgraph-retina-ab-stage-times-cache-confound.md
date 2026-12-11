@@ -13,7 +13,7 @@ triggers:
   - '第二次跑 profile 明显更快，但只改了渲染参数（失败信号）'
 created: 2026-10-17
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4659f9da-ed5f-494e-9192-782aee490173
 last_verified: 2026-10-17
 superseded_by: null

@@ -13,7 +13,7 @@ triggers:
   - '收尾想用 pdftotext 机械扫 PDF 文本，确认没有字面反斜杠 / 缺字 / ??'
 created: 2026-09-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:0583ac7d-2eaf-440c-8fcf-8b83151b568a
 last_verified: 2026-09-28
 superseded_by: null

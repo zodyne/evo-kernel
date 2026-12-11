@@ -13,7 +13,7 @@ triggers:
   - "要给部署方案一次凑齐本机事实（架构、内存、磁盘余量、Docker VM 设置）"
 created: 2026-10-19
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:2cf6ad77-bb61-4e69-909f-3c4986636956
 last_verified: 2026-10-19
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "跑长流水线/批处理前没有先验证输入目录存在"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:583c96aa-69cd-41b3-926b-4f72d4d7c7f5
 last_verified: 2026-07-30
 superseded_by: null

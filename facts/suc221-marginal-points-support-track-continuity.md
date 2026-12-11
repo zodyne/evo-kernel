@@ -12,7 +12,7 @@ triggers:
   - "false_alarm_filter 放行策略做 A/B 仿真对比"
 created: 2026-07-29
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:40a7756a-b82e-42cf-9704-be6eafb35707
 last_verified: 2026-07-29
 superseded_by: null

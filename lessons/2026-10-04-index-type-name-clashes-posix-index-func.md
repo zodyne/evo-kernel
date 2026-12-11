@@ -12,7 +12,7 @@ triggers:
   - "从别的语言/项目把 `index` 类型名搬进公共头"
 created: 2026-10-04
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:9edc5135-0c41-4d5f-8a58-26d6ec7174de
 last_verified: 2026-10-04
 superseded_by: null

@@ -13,7 +13,7 @@ triggers:
   - "嵌入式工程移植进度核查，需要快速确认代码在本机能编过"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fb0ee-1906-76a9-a190-ba6c6e81dc29
 last_verified: 2026-07-30
 superseded_by: null

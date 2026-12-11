@@ -88,6 +88,13 @@ for (const t of use) {
 
 const sameN = rows.filter((r) => r.a.join() === r.b.join()).length;
 const bothEmpty = rows.filter((r) => !r.a.length && !r.b.length).length;
+// --dump <file>：把每条查询的两侧 id 集落盘，供「某条条目到底能不能被召回」这类
+// 可达性分析复用（只跑一次召回，别为每个问题重跑 1421 次）。
+const dumpArg = process.argv.indexOf('--dump');
+if (dumpArg > 0 && process.argv[dumpArg + 1]) {
+  fs.writeFileSync(process.argv[dumpArg + 1], rows.map((r) => JSON.stringify({ task: r.task, a: r.a, b: r.b })).join('\n'));
+}
+
 const withLost = rows.filter((r) => r.lost.length);
 const withAdded = rows.filter((r) => r.added.length);
 const lostAll = withLost.flatMap((r) => r.lost);

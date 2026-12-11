@@ -13,7 +13,7 @@ triggers:
   - "合成矩阵左右对称放峰，看哪边消失来定位坐标域裁剪"
 created: 2026-08-14
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-08-14-04-40-13-458-asej
 last_verified: 2026-08-14
 superseded_by: null

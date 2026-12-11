@@ -13,7 +13,7 @@ triggers:
   - "ctypes 调用期间释放 GIL 导致真并发踩同一块静态缓冲区"
 created: 2026-08-14
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-08-14-04-40-07-968-bzpd
 last_verified: 2026-08-14
 superseded_by: null

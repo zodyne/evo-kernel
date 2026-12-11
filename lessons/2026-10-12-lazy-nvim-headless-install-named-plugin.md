@@ -12,7 +12,7 @@ triggers:
   - "ls ~/.local/share/nvim/lazy/<plugin> 报 No such file or directory（失败信号：以为 install 失败，其实是前面的命令根本没执行）"
 created: 2026-10-12
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:69550e14-2bf9-409f-b152-f7d4ccd0f8a0
 last_verified: 2026-10-12
 superseded_by: null

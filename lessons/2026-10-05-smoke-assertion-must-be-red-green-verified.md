@@ -13,7 +13,7 @@ triggers:
   - "smoke 输出里『实得』与期望相反，想先去改被测门禁"
 created: 2026-10-05
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:2a5c9cfe-7ff2-46f2-800e-c160ffe842a5
 last_verified: 2026-10-05
 superseded_by: null

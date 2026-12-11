@@ -12,7 +12,7 @@ triggers:
   - "排查 Node 出站代理不生效，准备改代码前先做 env 代理 A/B"
 created: 2026-10-24
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:f97d1200-9c8a-416a-9900-a64aa7612d93
 last_verified: 2026-10-24
 superseded_by: null

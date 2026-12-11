@@ -12,7 +12,7 @@ triggers:
   - "同一性能数字在不同文档 / 汇报里对不上"
 created: 2026-10-08
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:56a5d599-ed79-46bb-9192-d0243f2ff58e
 last_verified: 2026-10-08
 superseded_by: null

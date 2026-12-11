@@ -12,7 +12,7 @@ triggers:
   - 'macOS 上枚举某个 CJK 字体系列实际可用的样式，再决定字体设置'
 created: 2026-10-16
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4430c1be-bb9b-4952-aad9-3141408620e1
 last_verified: 2026-10-16
 superseded_by: null

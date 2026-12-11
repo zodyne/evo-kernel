@@ -12,7 +12,7 @@ triggers:
   - "标注脚本换字体后中文变成方块或直接抛异常"
 created: 2026-10-20
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:170882de-b80f-4812-9e61-ad720e998ac7
 last_verified: 2026-10-20
 superseded_by: null

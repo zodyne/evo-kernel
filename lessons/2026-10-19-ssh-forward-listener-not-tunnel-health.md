@@ -13,7 +13,7 @@ triggers:
   - "lsof 看到本地监听就准备宣布隧道已恢复"
 created: 2026-10-19
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:3354e129-397a-4ebc-a9fb-2fcb6f477090
 last_verified: 2026-10-19
 superseded_by: null

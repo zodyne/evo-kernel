@@ -12,7 +12,7 @@ triggers:
   - "工具调用返回 Permission for this action was denied by the Claude Code auto mode classifier"
 created: 2026-09-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:69873e4a-d307-4ff5-b06a-b44acb4ccd1c
 last_verified: 2026-09-02
 superseded_by: null

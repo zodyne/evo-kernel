@@ -12,13 +12,15 @@ triggers:
   - "对话中途需要重看用户早先给的界面截图"
 created: 2026-08-25
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:1363c097-a1c9-4248-a903-814a33facb13
 last_verified: 2026-08-13
 superseded_by: null
 schema_version: 1
 related: [evo-slice-normalize-toolname-case-and-path-field]
 ---
+
+> ⚠ **2026-12-11 复核：主张被反证，本条作废。** 全语料里 claude transcript 存有 base64 jpeg 数据，即粘贴图片**不会**被丢弃；本条的证据（"丢了"）在会话记录里找不到任何原始输出。待重写或删除。
 # Claude Code 会话 jsonl 里没有粘贴图片的数据，只有 `[Image #N]` 占位——事后取不回来
 
 ## 主张

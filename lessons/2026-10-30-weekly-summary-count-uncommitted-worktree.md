@@ -12,7 +12,7 @@ triggers:
   - "要把未提交的工作量并进进展统计，又不想让 dirty 计数把日志/临时产物算成产出"
 created: 2026-10-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:dd2ff608-0219-4d47-b14f-caedd8e03118
 last_verified: 2026-10-30
 superseded_by: null

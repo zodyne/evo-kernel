@@ -12,7 +12,7 @@ triggers:
   - "要区分端口的 DROP（超时）与 CLOSED（RST 立即回落）"
 created: 2026-10-15
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4d95abb5-1349-4da4-be12-31808ce7a06e
 last_verified: 2026-10-15
 superseded_by: null

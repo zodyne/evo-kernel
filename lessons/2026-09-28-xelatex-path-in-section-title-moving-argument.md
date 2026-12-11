@@ -12,7 +12,7 @@ triggers:
   - "编译错误只指向 moving argument / .toc，正文里找不到明显的坏命令"
 created: 2026-09-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:670ab1b1-9a36-45aa-bbbc-fa9fc5e6ec42
 last_verified: 2026-09-28
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "验证代理链路是否真走 VPN：对比 curl -x 代理 与直连的出口 IP"
 created: 2026-08-05
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fd1ca-7709-7957-a1e2-e90fb2088e95
 last_verified: 2026-08-05
 superseded_by: null

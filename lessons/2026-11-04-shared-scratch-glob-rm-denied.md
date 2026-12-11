@@ -13,7 +13,7 @@ triggers:
   - "pdftoppm 输出目录里已有同名 PNG，担心不删会叠加旧页"
 created: 2026-11-04
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:6df003af-5899-4fb6-ae0a-a9239915fabb
 last_verified: 2026-11-04
 superseded_by: null

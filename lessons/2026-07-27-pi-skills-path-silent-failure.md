@@ -12,7 +12,7 @@ triggers:
   - "配置项改了但行为没变、且没有任何报错（失败信号）"
 created: 2026-07-27
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:d2f8d5b2-2b60-4913-958b-59d2f937ed95
 last_verified: 2026-09-14
 superseded_by: null

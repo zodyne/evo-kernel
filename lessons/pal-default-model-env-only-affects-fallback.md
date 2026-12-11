@@ -12,7 +12,7 @@ triggers:
   - "不确定 pal 的默认模型配置在代码里还是 .env 里，grep 定位配置入口"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:b78d3e85-eb00-4f1c-82d9-d12ac9e1fbc7
 last_verified: 2026-07-30
 superseded_by: null

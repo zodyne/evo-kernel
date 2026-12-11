@@ -13,7 +13,7 @@ triggers:
   - "改图后要证明除这张图外没动别的部件"
 created: 2026-10-15
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:a0a7b714-6ca2-4a03-9138-47e68ff09c08
 last_verified: 2026-10-15
 superseded_by: null

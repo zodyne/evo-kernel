@@ -12,7 +12,7 @@ triggers:
   - "只想看 doom doctor 的 ! / > 摘要行，不要全部缩进明细"
 created: 2026-10-08
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:cee62938-4c6d-4297-a609-4e21f9056be3
 last_verified: 2026-10-08
 superseded_by: null

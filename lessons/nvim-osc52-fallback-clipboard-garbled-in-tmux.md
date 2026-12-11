@@ -12,7 +12,7 @@ triggers:
   - "排查 nvim 剪贴板 provider 回退/终端剪贴板集成问题"
 created: 2026-08-01
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fb1f9-a81e-764d-8811-87dd56da1cc6
 last_verified: 2026-08-01
 superseded_by: null

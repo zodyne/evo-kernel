@@ -13,7 +13,7 @@ triggers:
   - "要确认 algommw-plus 的 G3 对拍依赖哪个 legacy 产物"
 created: 2026-10-21
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:53ca3450-ee54-4281-8ce9-a153b019c13b
 last_verified: 2026-10-21
 superseded_by: null

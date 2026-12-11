@@ -13,7 +13,7 @@ triggers:
   - "排查『文件确实改了、git 却像没看见』类问题"
 created: 2026-08-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:7c4809cc-6484-46a8-ad6b-dc591541577a
 last_verified: 2026-08-02
 superseded_by: null

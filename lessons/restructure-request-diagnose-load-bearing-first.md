@@ -12,7 +12,7 @@ triggers:
   - "评审一个『目录优化』方案，判断哪些移动值得做"
 created: 2026-08-03
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fc28c-b27f-7ef1-a2dc-4882a3c48ba7
 last_verified: 2026-08-03
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "给 worker 下发任务时同时规定目录布局与验收命令，评审前要判方案是否自洽"
 created: 2026-08-26
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:82468b1c-204f-4d81-9cc1-7bcb97697158
 last_verified: 2026-08-26
 superseded_by: null

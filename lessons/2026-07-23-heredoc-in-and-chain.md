@@ -12,7 +12,7 @@ triggers:
   - "复合命令一半执行一半没执行"
 created: 2026-07-23
 evidence: {helpful: 1, harmful: 0}
-verified_by: test
+verified_by: none
 source: session:evo-kernel-bootstrap
 last_verified: 2026-07-23
 superseded_by: null

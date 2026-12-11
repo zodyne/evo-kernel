@@ -13,7 +13,7 @@ triggers:
   - "切片证据撑不住任何主张，纠结要不要硬凑一条"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fb08e-8091-7f0e-9f1e-4286c1528fca
 last_verified: 2026-07-30
 superseded_by: null

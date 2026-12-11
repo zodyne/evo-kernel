@@ -12,7 +12,7 @@ triggers:
   - "修完一处排版重编译，要确认 overfull 是否真的清零（而不是只看 exit code）"
 created: 2026-11-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:1740d764-15ad-4a03-8df0-f6490be3fb0a
 last_verified: 2026-11-02
 superseded_by: null

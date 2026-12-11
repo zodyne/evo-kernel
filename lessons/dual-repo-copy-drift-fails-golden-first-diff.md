@@ -12,7 +12,7 @@ triggers:
   - 头文件里的配置宏（网格数/阈值/维度）在两处定义
 created: 2026-08-01
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:da720f38-036f-42ec-820d-ce8538a4fc1f
 last_verified: 2026-08-01
 superseded_by: null

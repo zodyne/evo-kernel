@@ -13,7 +13,7 @@ triggers:
   - "搜索命令跑完只拿到转存路径，准备直接去读那个大文件而不是先收窄搜索面（失败信号）"
 created: 2026-10-18
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:ae011979-009b-4e91-ad79-3bf796ca0e35
 last_verified: 2026-10-18
 superseded_by: null

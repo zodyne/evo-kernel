@@ -12,7 +12,7 @@ triggers:
   - "搬迁时要同时决定：工作区里的未提交改动哪些算基线、哪些只是实验残渣"
 created: 2026-10-14
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:9e30478c-b500-4391-adb6-e1474c984972
 last_verified: 2026-10-14
 superseded_by: null

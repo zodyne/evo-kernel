@@ -12,7 +12,7 @@ triggers:
   - "同一放宽条件在不同数据集上效果外推（失败信号）"
 created: 2026-08-01
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fbb55-aff3-7aa0-937b-51eaddbeab92
 last_verified: 2026-08-01
 superseded_by: null

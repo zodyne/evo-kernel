@@ -12,7 +12,7 @@ triggers:
   - "给内网 GitLab 建完库要做一次可见性复核"
 created: 2026-10-12
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:a8d0ac1f-cecf-4353-9204-8cb68658420d
 last_verified: 2026-10-12
 superseded_by: null

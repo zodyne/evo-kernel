@@ -13,7 +13,7 @@ triggers:
   - "审在线 EM 到底更新哪些量（权重 / xBias0 / 门限），担心 Python 侧结论不能代表 C 侧"
 created: 2026-10-21
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:cf23bf52-5e3f-4eba-a4ae-c93023d7e48c
 last_verified: 2026-10-21
 superseded_by: null

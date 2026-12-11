@@ -13,7 +13,7 @@ triggers:
   - "要给钩子加一条新规则（只收 release/* 和 v* 标签），需要可断言的通过/拒绝用例"
 created: 2026-10-22
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:ef7907c6-b843-4dc9-a9b5-471500e3382b
 last_verified: 2026-10-22
 superseded_by: null

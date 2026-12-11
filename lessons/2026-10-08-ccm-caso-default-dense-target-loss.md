@@ -12,7 +12,7 @@ triggers:
   - "检测总数从 ~1400 掉到 ~540，但孤立目标还在，想判断是算法退化还是参数口径"
 created: 2026-10-08
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:f2f8911a-7432-4ac8-a0bc-e679b1d7e919
 last_verified: 2026-10-08
 superseded_by: null

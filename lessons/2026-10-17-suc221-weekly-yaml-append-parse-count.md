@@ -12,7 +12,7 @@ triggers:
   - "要证明本周 entries 数量和明细与录入一致"
 created: 2026-10-17
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:b2ad9003-85bb-4b7c-ab8d-4a9d864b56bd
 last_verified: 2026-10-17
 superseded_by: null

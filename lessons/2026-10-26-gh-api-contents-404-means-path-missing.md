@@ -12,7 +12,7 @@ triggers:
   - "要确认 GitHub 仓库里某个目录是否存在，手上只有一次 contents API 的结果"
 created: 2026-10-26
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:0be058a1-9c81-446f-b5c3-35c86f4c864f
 last_verified: 2026-10-26
 superseded_by: null

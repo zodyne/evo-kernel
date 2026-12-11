@@ -12,7 +12,7 @@ triggers:
   - 在子目录（examples/test 等）里跑顶层项目的构建
 created: 2026-08-01
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:da720f38-036f-42ec-820d-ce8538a4fc1f
 last_verified: 2026-08-01
 superseded_by: null

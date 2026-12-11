@@ -12,7 +12,7 @@ triggers:
   - "排查『昨天还能用今天不能跑』的 node 工具，第一步不知道查什么"
 created: 2026-08-05
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fcfa6-e103-7cb4-991a-ac3e8d341a5c
 last_verified: 2026-08-05
 superseded_by: null

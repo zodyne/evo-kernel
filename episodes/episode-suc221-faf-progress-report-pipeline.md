@@ -12,7 +12,7 @@ triggers:
   - "把 gt_report.tex 式的详细检测分析改成只展示结果的进展汇报"
 created: 2026-08-03
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:eaa269a8-34b2-4abf-a08f-1dd23a6ff138
 last_verified: 2026-08-03
 superseded_by: null

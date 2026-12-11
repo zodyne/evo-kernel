@@ -12,7 +12,7 @@ triggers:
   - "给嵌入式/Makefile 项目补 compilation database（make compdb 一类 target）"
 created: 2026-07-31
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fb5b5-ed73-71ba-8ec2-95256ac3edf8
 last_verified: 2026-07-31
 superseded_by: null

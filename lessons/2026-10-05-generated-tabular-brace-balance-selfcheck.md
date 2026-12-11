@@ -12,7 +12,7 @@ triggers:
   - "改生成的 tex 表想直接手改产物，但文件头写着「由脚本生成，勿手改」"
 created: 2026-10-05
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:f79edd26-a6fa-481c-8983-0b579151bd81
 last_verified: 2026-10-05
 superseded_by: null

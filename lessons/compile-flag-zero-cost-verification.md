@@ -12,7 +12,7 @@ triggers:
   - "可选功能默认关闭，需验证默认构建产物里确实不含它"
 created: 2026-07-29
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:40a7756a-b82e-42cf-9704-be6eafb35707
 last_verified: 2026-07-29
 superseded_by: null

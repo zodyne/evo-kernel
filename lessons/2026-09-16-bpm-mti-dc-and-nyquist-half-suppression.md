@@ -12,7 +12,7 @@ triggers:
   - "均值没按多普勒窗加权，被 Hann 窗放大成 DC/Nyquist 假峰（虚警 +24）"
 created: 2026-09-16
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-09-16-12-16-39-209-s468
 last_verified: 2026-09-16
 superseded_by: null

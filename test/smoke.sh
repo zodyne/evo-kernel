@@ -227,8 +227,16 @@ rm -f "$EVO_ROOT/ops/constraints/t-fp.json"
 # 按 quality 放行=漏杀）—— 两侧不同源是设计取舍，不是不一致。这两条断言钉住 warn 侧不退化。
 { $EVO guard --tool bash --input-json '{"command":"git commit -m \"docs: 避免 rm -rf 误删\""}' 2>&1 | grep -q '"allow"'; } \
   && ok "F: 引号内提及不触发 warn（warn 只对命令位浮现）" || bad "F: 提及误报" "(commit message 里的 rm -rf 触发了 warn)"
-{ $EVO guard --tool bash --input-json '{"command":"rm -rf /tmp/zz-nonexistent"}' 2>&1 | grep -q 'dangerous-rm-rf'; } \
-  && ok "F: 命令位真命中仍触发 warn" || bad "F: 命令位漏报" "(rm -rf 未触发)"
+# 2026-12-11 起 matcher 排除临时目录目标：1042 条历史命中里 604 条（58%）是 /tmp 与 mktemp
+# 清理，warn 信噪比被压死。四条断言钉住边界：非 temp 照常 warn、temp 放过。
+{ $EVO guard --tool bash --input-json '{"command":"rm -rf /Users/zodyne/Dev/zz-nonexistent"}' 2>&1 | grep -q 'dangerous-rm-rf'; } \
+  && ok "F: 非 temp 目标仍触发 warn" || bad "F: 命令位漏报" "(非 temp 的 rm -rf 未触发)"
+{ $EVO guard --tool bash --input-json '{"command":"rm -rf /tmp/zz-nonexistent"}' 2>&1 | grep -q '"allow"'; } \
+  && ok "F: /tmp 目标放过（降噪）" || bad "F: temp 未放过" "(/tmp 仍触发 warn)"
+{ $EVO guard --tool bash --input-json '{"command":"rm -rf \"$TMPDIR\"/zz"}' 2>&1 | grep -q '"allow"'; } \
+  && ok "F: \"$TMPDIR\" 目标放过" || bad "F: TMPDIR 未放过" "($TMPDIR 仍触发 warn)"
+{ $EVO guard --tool bash --input-json '{"command":"rm -rf /"}' 2>&1 | grep -q 'dangerous-rm-rf'; } \
+  && ok "F: rm -rf / 仍拦截" || bad "F: 根路径漏报" "(rm -rf / 未触发)"
 # SCHEMA ⑮：related 悬挂引用比没有链接更误导，加字段必须同时有治理出口
 printf -- '---\nid: zz-dangling\ntype: lesson\nstatus: candidate\ntriggers: ["悬挂探针"]\nrelated: [no-such-entry-id]\n---\n正文\n' > "$EVO_ROOT/lessons/zz-dangling.md"
 { $EVO audit 2>&1 | grep -q 'related 指向不存在的 id'; } \

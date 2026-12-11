@@ -12,7 +12,7 @@ triggers:
   - "测试框架选型：pytest 还是 stdlib unittest"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:0a908942-190f-4fef-b7db-437423af1169
 last_verified: 2026-07-30
 superseded_by: null

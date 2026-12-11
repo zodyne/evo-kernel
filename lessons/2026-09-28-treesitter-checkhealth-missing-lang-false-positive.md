@@ -12,7 +12,7 @@ triggers:
   - "nvim-treesitter 注册表查询与实际 get_parser 结果对不上"
 created: 2026-09-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:a84bc6ec-4c91-4232-ad54-913dee7f7bbc
 last_verified: 2026-09-28
 superseded_by: null

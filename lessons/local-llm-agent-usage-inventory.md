@@ -13,7 +13,7 @@ triggers:
   - "凭记忆列举本机工具，漏掉 openclaw/ccman 这类不常用 CLI（失败信号）"
 created: 2026-08-06
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fd501-7918-7619-aa0a-818486c62829
 last_verified: 2026-08-06
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "env | grep 不到 key，就断言 key 没配置（失败信号：误判）"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:06d00000-c5a0-4247-9e4a-de361d19d25e
 last_verified: 2026-07-30
 superseded_by: null

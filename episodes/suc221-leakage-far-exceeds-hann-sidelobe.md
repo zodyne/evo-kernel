@@ -12,7 +12,7 @@ triggers:
   - "实测泄漏比理论窗函数预测差几十 dB（失败信号）"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:583c96aa-69cd-41b3-926b-4f72d4d7c7f5
 last_verified: 2026-07-30
 superseded_by: null

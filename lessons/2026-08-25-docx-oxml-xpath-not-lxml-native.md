@@ -12,7 +12,7 @@ triggers:
   - "python-docx 高层 API 读不到的 docx 内容，要自己写 XPath 去取"
 created: 2026-08-25
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:e9b77b86-b6b5-441e-a133-e72516849e75
 last_verified: 2026-08-12
 superseded_by: null

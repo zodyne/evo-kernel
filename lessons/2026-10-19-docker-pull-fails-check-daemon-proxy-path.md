@@ -12,7 +12,7 @@ triggers:
   - "Docker Desktop 上想确认 registry 出网到底走哪条代理"
 created: 2026-10-19
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:37b4c28f-2d95-46aa-8d78-bc71e9244275
 last_verified: 2026-10-19
 superseded_by: null

@@ -13,7 +13,7 @@ triggers:
   - "写 runps/psrun 这类 SSH+PowerShell 包装脚本，纠结用 argv、-EncodedCommand 还是 stdin"
 created: 2026-10-15
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:3ce6c19e-95ee-464a-a74f-e64b07b58eb1
 last_verified: 2026-10-15
 superseded_by: null

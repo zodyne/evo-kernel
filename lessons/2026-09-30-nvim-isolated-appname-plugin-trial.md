@@ -12,7 +12,7 @@ triggers:
   - "试装完不知道隔离出来的配置/数据目录在哪、怎么确认真实环境没被碰"
 created: 2026-09-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:89d2a84a-0564-4dd9-af2a-c7f7bd71a301
 last_verified: 2026-09-30
 superseded_by: null

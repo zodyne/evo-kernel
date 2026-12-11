@@ -12,7 +12,7 @@ triggers:
   - "要给 Markdown 表格做机械完整性校验（表头与每行列数对齐）"
 created: 2026-10-26
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:dd8eaae9-6e4c-46f2-bd90-40ab490ef27c
 last_verified: 2026-10-26
 superseded_by: null

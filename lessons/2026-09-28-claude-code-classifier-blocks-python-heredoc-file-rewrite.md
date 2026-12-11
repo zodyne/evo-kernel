@@ -12,7 +12,7 @@ triggers:
   - "被拒后想原样重试同一个整文件重写脚本（失败信号：同一条命令换汤不换药再发一次）"
 created: 2026-09-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:d9de9faf-ba6a-410c-b6b7-1657a886dfc1
 last_verified: 2026-09-28
 superseded_by: null

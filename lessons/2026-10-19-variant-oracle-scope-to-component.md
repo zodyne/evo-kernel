@@ -13,7 +13,7 @@ triggers:
   - "同一个回放基线既要测 pinned 版本，又要测换库版本"
 created: 2026-10-19
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:3354e129-397a-4ebc-a9fb-2fcb6f477090
 last_verified: 2026-10-19
 superseded_by: null

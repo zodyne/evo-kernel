@@ -12,7 +12,7 @@ triggers:
   - 决定给委派任务开多大的工具权限
 created: 2026-07-28
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:8e6bf649-a112-4ed7-a3bb-5391e23931a0
 last_verified: 2026-07-28
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "交付图片合集前要决定：一页多图 vs 一图一页、单页大纸 vs 多页小纸"
 created: 2026-10-24
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:dcb7fd9d-b946-4d2f-a1bb-dbe726a612a2
 last_verified: 2026-10-24
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "想从 /var/folders/.../TemporaryItems/NSIRD_screencaptureui_* 抓还没保存的截图"
 created: 2026-08-25
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:1363c097-a1c9-4248-a903-814a33facb13
 last_verified: 2026-08-13
 superseded_by: null

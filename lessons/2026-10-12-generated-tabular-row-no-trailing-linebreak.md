@@ -12,7 +12,7 @@ triggers:
   - "逐行看着合法的表格，换一版数据重新生成后编译炸掉"
 created: 2026-10-12
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:4a381c25-ef03-482b-848b-d26923e9a048
 last_verified: 2026-10-12
 superseded_by: null

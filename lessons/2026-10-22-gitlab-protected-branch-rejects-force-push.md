@@ -13,7 +13,7 @@ triggers:
   - "force-with-lease 也被保护分支拒绝，想确认是不是 lease 参数写错"
 created: 2026-10-22
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:ea6c8191-f715-42ed-a8a3-ebb8741bc181
 last_verified: 2026-10-22
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "被分类器拒后想原样重试同一条 git 网络命令（失败信号：换汤不换药再发一次）"
 created: 2026-10-12
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:a8d0ac1f-cecf-4353-9204-8cb68658420d
 last_verified: 2026-10-12
 superseded_by: null

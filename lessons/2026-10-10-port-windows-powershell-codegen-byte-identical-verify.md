@@ -12,7 +12,7 @@ triggers:
   - "想给代码生成器移植补一条可判定的验收闸门"
 created: 2026-10-10
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:ff614c5a-1678-40ac-b380-c1c7db3645d5
 last_verified: 2026-10-10
 superseded_by: null

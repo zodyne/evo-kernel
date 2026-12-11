@@ -12,7 +12,7 @@ triggers:
   - "要重启的进程正好是当前会话自己的 MCP stdio 子进程"
 created: 2026-07-30
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:b78d3e85-eb00-4f1c-82d9-d12ac9e1fbc7
 last_verified: 2026-07-30
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "verdict 字段与 findings 里的 blocking 计数可能不一致"
 created: 2026-08-11
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:pi-design-review.t-002
 last_verified: 2026-08-11
 superseded_by: null

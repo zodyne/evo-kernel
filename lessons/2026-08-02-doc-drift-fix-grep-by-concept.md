@@ -12,7 +12,7 @@ triggers:
   - "重命名/删除符号后担心文档断链或新旧措辞不一致"
 created: 2026-08-02
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019fc28c-b27f-7ef1-a2dc-4882a3c48ba7
 last_verified: 2026-08-02
 superseded_by: null

@@ -13,7 +13,7 @@ triggers:
   - 子阵栅瓣错位相乘残留造成远区高旁瓣
 created: 2026-08-26
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: capture:capture-2026-08-26-05-22-05-835-rzv7
 last_verified: 2026-08-26
 superseded_by: null

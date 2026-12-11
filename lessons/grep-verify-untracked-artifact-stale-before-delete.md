@@ -12,7 +12,7 @@ triggers:
   - "清理仓库根目录里历史遗留的数据文件"
 created: 2026-08-10
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:019febb9-0322-7070-b2cc-57b137bdeda1
 last_verified: 2026-08-10
 superseded_by: null

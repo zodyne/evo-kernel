@@ -13,7 +13,7 @@ triggers:
   - "不想从零构造 slide，想继承现有页的 layout 和 rels"
 created: 2026-10-15
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:a0a7b714-6ca2-4a03-9138-47e68ff09c08
 last_verified: 2026-10-15
 superseded_by: null

@@ -12,7 +12,7 @@ triggers:
   - "git status 很脏，但 git log 顶端提交时间停在改造开始之前（失败信号：改造可能从未提交）"
 created: 2026-10-29
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:5178270e-4b9b-4748-8c83-2e0f4567b2c7
 last_verified: 2026-10-29
 superseded_by: null

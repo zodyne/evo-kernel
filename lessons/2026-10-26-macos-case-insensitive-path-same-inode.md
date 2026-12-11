@@ -12,7 +12,7 @@ triggers:
   - "仓库/数据目录只改大小写后 mv 或 git status 行为异常，怀疑文件系统没区分"
 created: 2026-10-26
 evidence: {helpful: 0, harmful: 0}
-verified_by: command
+verified_by: none
 source: session:dd8eaae9-6e4c-46f2-bd90-40ab490ef27c
 last_verified: 2026-10-26
 superseded_by: null
