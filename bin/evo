@@ -1023,8 +1023,12 @@ const cmds = {
 
     let msg = `✓ ${data.id} → ${to}/\n` + rebuild();
     // §2.8 git commit（I7 重试）+ §4.1 push（fail-open）
-    const committed = gitCommitWithRetry(`curate: ${data.id} → ${to}`, [src, dest, MANIFEST]);
-    msg += committed ? '\ngit committed' : '\n⚠ git commit 失败（条目已移动）';
+    // EVO_NO_COMMIT=1：批量重定级（一次几十~几百条）时不逐条提交，改由调用方一次 commit。
+    // 语义等价（I3 仍是唯一入库口，三项检查照跑），只是把 N 个提交合并成 1 个 —— 逐条提交会
+    // 把 commit/push 次数放大 N 倍，且 push 失败重试让批处理时长不可控。
+    const noCommit = process.env.EVO_NO_COMMIT === '1';
+    const committed = noCommit ? false : gitCommitWithRetry(`curate: ${data.id} → ${to}`, [src, dest, MANIFEST]);
+    msg += noCommit ? '\n(EVO_NO_COMMIT=1：跳过逐条提交，待批量 commit)' : committed ? '\ngit committed' : '\n⚠ git commit 失败（条目已移动）';
     if (committed) gitPush();
     return msg;
   },
