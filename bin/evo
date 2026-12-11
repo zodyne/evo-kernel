@@ -1663,18 +1663,22 @@ const cmds = {
     const to = argGet(args, '--to') || 'archive';
     const e = loadEntries([...SCAN_DIRS, 'ops/archive']).find((x) => x.id === id);
     if (!e) return `✗ 条目不存在: ${id}`;
+    // EVO_NO_COMMIT=1：批量退役（一次几十条）时不逐条提交，改由调用方一次 commit，语义同 curate。
+    const noCommit = process.env.EVO_NO_COMMIT === '1';
     if (to === 'archive') {
       moveToArchive(e, 'deprecated', null);
-      rebuild(); gitCommitWithRetry(`demote: ${id} → archive`, [e._path, path.join(ARCHIVE_DIR, path.basename(e._path)), MANIFEST]); gitPush();
-      return `✓ ${id} 已退役 → ops/archive/`;
+      rebuild();
+      if (!noCommit) { gitCommitWithRetry(`demote: ${id} → archive`, [e._path, path.join(ARCHIVE_DIR, path.basename(e._path)), MANIFEST]); gitPush(); }
+      return `✓ ${id} 已退役 → ops/archive/` + (noCommit ? '（批处理，待统一提交）' : '');
     }
     if (to === 'lessons') {
       const s = setFmField(fs.readFileSync(e._path, 'utf8'), 'status', 'candidate');
       const dest = path.join(ROOT, 'lessons', path.basename(e._path));
       ensureDir(path.dirname(dest));
       fs.writeFileSync(dest, s); fs.unlinkSync(e._path);
-      rebuild(); gitCommitWithRetry(`demote: ${id} → lessons (回炉重验证)`, [e._path, dest, MANIFEST]); gitPush();
-      return `✓ ${id} 已下放 → lessons/（status: candidate）`;
+      rebuild();
+      if (!noCommit) { gitCommitWithRetry(`demote: ${id} → lessons (回炉重验证)`, [e._path, dest, MANIFEST]); gitPush(); }
+      return `✓ ${id} 已下放 → lessons/（status: candidate）` + (noCommit ? '（批处理，待统一提交）' : '');
     }
     return '✗ --to 仅支持 archive|lessons';
   },

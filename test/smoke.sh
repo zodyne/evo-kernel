@@ -610,7 +610,33 @@ process.exit(bad===0?0:1);
 # 这是库的唯一自动出口——irrelevant/relevant-unused 的 delta 都是 (0,0)，在 evidence
 # 汇总里惰性，够不着 harmful>0 那条线，所以判据必须直接读 reconcile.jsonl 原始四态。
 # 必须挑 J 组上面没 seed 过 adopted 的 id，否则第一条断言恒假、第二条恒真（空过）
-DEADID=seed-failure-lessons-as-templates
+# 夹具**自建**：原实现拿真实条目 seed-failure-lessons-as-templates 当夹具，2026-12-11 该条目
+# 因低精度被真退役（demote → lessons），夹具落到非注入区 → reflect 不再提案 → 断言恒假。
+# 测试依赖活数据就是「测的不是一个东西」，改为在临时 ROOT 里现造一条。
+DEADID=zz-dead-fixture
+cat > "$EVO_ROOT/playbook/zz-dead-fixture.md" <<'FIXTURE'
+---
+id: zz-dead-fixture
+type: bullet
+status: validated
+scope: global
+domain: smoke-fixture
+tags: [fixture]
+triggers:
+  - "空转退役夹具：注入够多次但 adopted=0"
+  - "验证 reflect 的低精度退役判据"
+created: 2026-01-01
+evidence: {helpful: 0, harmful: 0}
+verified_by: command
+source: fixture
+last_verified: 2026-01-01
+superseded_by: null
+schema_version: 1
+related: []
+---
+# 空转退役夹具（smoke 自建，不依赖真实条目）
+FIXTURE
+EVO_ROOT="$EVO_ROOT" $EVO index rebuild >/dev/null 2>&1
 for i in 1 2 3 4 5; do $EVO reconcile --ids $DEADID --state irrelevant >/dev/null 2>&1; done
 RF=$($EVO reflect 2>&1)
 { echo "$RF" | grep -q "退役候选（低精度）: \[$DEADID\]"; } \
