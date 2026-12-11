@@ -262,6 +262,39 @@ printf -- '---\nid: zz-no-triggers\ntype: fact\nstatus: validated\n---\n正文\n
 { $EVO audit 2>&1 | grep -q '无 triggers'; } \
   && ok "F: audit 检出无 triggers 条目（永不命中的静默条目）" || bad "F: 无 triggers" "(audit 未检出)"
 rm -f "$EVO_ROOT/facts/zz-no-triggers.md"
+# 2026-12-11：已评估过的 candidate 不算「积压未验证」。reflect 的低精度退役判据要求
+# reconcile ≥ DEAD_MIN(5) 例，被 demote 回 lessons 的条目必然带样本 —— 它们的 candidate 状态
+# 是**评估结论**，不是「还没人看」。修前退役 45 条后 audit 立刻报 18 条永不清偿的 MID。
+printf 'x' > "$TMP/aged-transcript.jsonl"
+$EVO session-end --session "$TMP/aged-transcript.jsonl" --id sess-aged >/dev/null 2>&1
+cat > "$EVO_ROOT/lessons/zz-aged-probe.md" <<'AGED'
+---
+id: zz-aged-probe
+type: lesson
+status: candidate
+scope: global
+domain: smoke-fixture
+tags: [fixture]
+triggers:
+  - "审计积压判据夹具"
+created: 2026-01-01
+evidence: {helpful: 0, harmful: 0}
+verified_by: none
+source: session:sess-aged
+last_verified: 2026-01-01
+superseded_by: null
+schema_version: 1
+related: []
+---
+# 审计积压判据夹具
+AGED
+EVO_ROOT="$EVO_ROOT" $EVO index rebuild >/dev/null 2>&1
+{ $EVO audit 2>&1 | grep -q 'zz-aged-probe.*candidate 积压'; } \
+  && ok "F: 无对账样本的旧 candidate 报积压（MID）" || bad "F: 积压未报" "(未报 zz-aged-probe)"
+for i in 1 2 3 4 5; do $EVO reconcile --ids zz-aged-probe --state irrelevant >/dev/null 2>&1; done
+{ ! $EVO audit 2>&1 | grep -q 'zz-aged-probe.*candidate 积压'; } \
+  && ok "F: 有 ≥5 例对账样本的 candidate 不再报积压（评估结论≠积压）" || bad "F: 已评估仍报积压" "(5 例样本后仍报)"
+rm -f "$EVO_ROOT/lessons/zz-aged-probe.md"
 # 检索基准的契约：跑得起来、四阶段齐全、且**不写真实 ops/log**（recall.jsonl 是 §7.1 精度与
 # §5.0 回放的数据源，基准查询混进去会污染判据）。此处不守护阈值——阈值要先有基线才能定。
 # ── 日志隔离断言的公共判据（2026-12-11 修 flake）──
