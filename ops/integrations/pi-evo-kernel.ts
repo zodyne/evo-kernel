@@ -32,7 +32,14 @@ export default function (pi: ExtensionAPI) {
   });
 
   // 会话结束登记：引用入 inbox，蒸馏延后批处理（零成本零打扰）
-  pi.on("session_shutdown", async (_event, ctx) => {
+  pi.on("session_shutdown", async (event, ctx) => {
+    // ⚠ 只登记**真的结束**。pi 的 session_shutdown 也带 reason = reload | new | resume | fork，
+    // 其中 reload 时**会话还在继续**（只换了扩展运行时）。2026-12-11 实测：无视 reason 的后果是
+    // /reload 一秒后就把活会话写成 ended:true → evo queue 的静默期被绕过 → 会话被提前蒸馏并
+    // mark-distilled，剩下的内容永不再蒸（当轮会话 01:39 被判 ended、01:47 被蒸，之后 2 小时全丢）。
+    // new/resume/fork 是"旧会话被换掉"，旧 transcript 确实到头了，照常登记。
+    const reason = (event as { reason?: string } | undefined)?.reason;
+    if (reason === "reload") return;
     const file = ctx.sessionManager.getSessionFile();
     // 无会话文件 = `--no-session` 的一次性调用，后台蒸馏驱动器正是这么跑 pi 的。
     // 登记它只会写出一条 transcript:'?' 的哨兵行：永远进不了蒸馏队列（queue 跳过 '?'），

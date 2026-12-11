@@ -501,13 +501,16 @@ U2=$(grep -c . "$EVO_ROOT/inbox/session-refs.jsonl")
 { [ "$U2" = "$U1" ] && grep '"session":"sess-upgrade"' "$EVO_ROOT/inbox/session-refs.jsonl" | grep -q "$LIVE"; } \
   && ok "I: 哨兵行可被真实路径升级（单向，行数不变）" || bad "I: 哨兵升级" "(行数 ${U1}→${U2})"
 # queue 静默期：未见 SessionEnd 且 transcript 刚写过 → 不入队（防蒸馏半截会话）
-Q_LIVE=$($EVO queue --min-bytes 0 | grep -c "sess-live" || true)
-Q_ENDED=$($EVO queue --min-bytes 0 --quiet-min 0 | grep -c "sess-live" || true)
+# 两组判据分开验：①静默期（ended=false）②硬底（与 ended 无关，2026-12-11 加）。
+# 关掉硬底才能单独观察静默期；否则两层都命中，测不出是哪一层在挡。
+Q_LIVE=$($EVO queue --min-bytes 0 --min-warm 0 | grep -c "sess-live" || true)
+Q_ENDED=$($EVO queue --min-bytes 0 --min-warm 0 --quiet-min 0 | grep -c "sess-live" || true)
 { [ "$Q_LIVE" = "0" ] && [ "$Q_ENDED" = "1" ]; } \
   && ok "I: queue 静默期挡住在跑会话（ended=false 且 mtime 新）" || bad "I: queue 静默期" "(静默期内 $Q_LIVE 条, 关闭静默期 $Q_ENDED 条)"
-# ended=true（SessionEnd 到过）应立刻入队——否则 SessionEnd 触发器压缩腐烂窗口的效果就没了
-{ [ "$($EVO queue --min-bytes 0 | grep -c 'sess-upgrade' || true)" = "1" ]; } \
-  && ok "I: ended=true 绕过静默期立刻入队（保住 SessionEnd 触发器）" || bad "I: ended 立刻入队" "(未入队)"
+# ended=true（SessionEnd 到过）应绕过静默期立刻入队——否则 SessionEnd 触发器压缩腐烂窗口的效果就没了。
+# 硬底仍生效（新鲜 transcript 一律等 5 分钟）：那是「任何来源的过早 ended」的兜底，见 L 组。
+{ [ "$($EVO queue --min-bytes 0 --min-warm 0 | grep -c 'sess-upgrade' || true)" = "1" ]; } \
+  && ok "I: ended=true 绕过静默期（硬底关闭时立刻入队）" || bad "I: ended 立刻入队" "(未入队)"
 
 # ════════════ J. reconcile（M0.4 对账通道·I4 单点写） ════════════
 echo "——— J. reconcile（M0.4 对账通道·I4） ———"
@@ -810,9 +813,16 @@ echo "——— L. 后台飞轮驱动（后台蒸馏输入输出） ———"
 # 大 transcript（过体量门槛）+ 小 transcript（组 I 的 sess-real，6 bytes）+ 哨兵（sess-sentinel）
 BIGF="$TMP/big-session.jsonl"; head -c 60000 /dev/zero | tr '\0' 'x' > "$BIGF"
 $EVO session-end --session "$BIGF" --id sess-big >/dev/null 2>&1
-Q=$($EVO queue --min-bytes 50000 2>&1)
+Q=$(EVO_QUEUE_MIN_WARM_MIN=0 $EVO queue --min-bytes 50000 2>&1)
 { echo "$Q" | grep -q '^sess-big	' && ! echo "$Q" | grep -q 'sess-real' && ! echo "$Q" | grep -q 'sess-sentinel'; } \
   && ok "L: queue 体量门槛 + 哨兵/小会话排除" || bad "L: queue 过滤" "(实得: ${Q:0:100})"
+# 硬底（与 ended 无关）：transcript 刚动过就不入队，--min-warm 0 才放行。
+# 2026-12-11 实测故障：pi 的 session_shutdown 在 /reload 时也触发，扩展把活会话写成 ended:true，
+# 而静默期判据被 ended 绕过 → 会话被提前蒸馏 + mark-distilled，剩余内容永不再蒸（库内 24 例）。
+printf 'x' > "$TMP/warm.jsonl"
+$EVO session-end --session "$TMP/warm.jsonl" --id sess-warm >/dev/null 2>&1
+{ ! $EVO queue --min-bytes 0 | grep -q '^sess-warm	' && $EVO queue --min-bytes 0 --min-warm 0 | grep -q '^sess-warm	'; } \
+  && ok "L: 刚动过的 transcript 默认不入队（硬底不依赖 ended）" || bad "L: 硬底失效" "(新鲜会话仍被排进队列)"
 # mark-distilled 回写 → 出队，且不新增行（原地重写，一会话一行）
 LBEFORE=$(grep -c . "$EVO_ROOT/inbox/session-refs.jsonl")
 $EVO mark-distilled --ids sess-big >/dev/null 2>&1
@@ -937,7 +947,7 @@ rm -rf "$EVO_ROOT/ops/log/.distill.lock"; rm -f "$EVO_ROOT"/ops/log/.distill-*.o
 # 注：执行器现在用 `command -v` 找（不再是「文件存在」检查），所以这里给绝对路径的 /usr/bin/true
 # 当哑执行器；macOS 没有 /bin/true（是 /usr/bin/true），写错会让驱动在「pi 不在 PATH」处退出、断言假红。
 EVO_DISTILL_JOBS=2 EVO_DISTILL_PI=/usr/bin/true EVO_DISTILL_EVO="$EVO" \
-EVO_DISTILL_MIN_BYTES=999999999 "$EVO_ROOT/ops/bin/evo-distill.sh" --max 1 >/dev/null 2>&1
+EVO_QUEUE_MIN_WARM_MIN=0 EVO_DISTILL_MIN_BYTES=999999999 "$EVO_ROOT/ops/bin/evo-distill.sh" --max 1 >/dev/null 2>&1
 grep -q '锁路径被非目录占用' "$EVO_ROOT/ops/log/distill.log" \
   && ok "L: 锁路径被非目录占用时自愈" || bad "L: 锁路径非目录" "(未自愈→驱动会被永久挡住)"
 rm -rf "$EVO_ROOT/ops/log/.distill.lock"; rm -f "$EVO_ROOT"/ops/log/.distill-*.out
@@ -950,7 +960,7 @@ while [ $p -lt "$PAR_N" ]; do
   p=$((p+1))
 done
 EVO_DISTILL_JOBS=2 EVO_DISTILL_PI="$FAKE_PI" EVO_DISTILL_EVO="$EVO" \
-EVO_DISTILL_MIN_BYTES=10 EVO_DISTILL_TIMEOUT=60 EVO_DISTILL_TIMEOUT_PER_100KB=0 EVO_DISTILL_POLL=0.2 \
+EVO_QUEUE_MIN_WARM_MIN=0 EVO_DISTILL_MIN_BYTES=10 EVO_DISTILL_TIMEOUT=60 EVO_DISTILL_TIMEOUT_PER_100KB=0 EVO_DISTILL_POLL=0.2 \
   "$EVO_ROOT/ops/bin/evo-distill.sh" --max "$PAR_N" >/dev/null 2>&1
 PAR_DONE=$(python3 - "$EVO_ROOT/inbox/session-refs.jsonl" "$PAR_N" <<'PY'
 import json, sys
@@ -980,7 +990,7 @@ BT_PI="$TMP/fake-pi-bt.sh"
 printf '#!/usr/bin/env bash\necho "\\`DISTILL_OK 1\\`"\n' > "$BT_PI"; chmod +x "$BT_PI"
 head -c 3000 /dev/zero | tr '\0' 'x' > "$TMP/bt.jsonl"
 "$EVO" session-end --session "$TMP/bt.jsonl" --id "zz-bt-sentinel" >/dev/null 2>&1
-EVO_DISTILL_PI="$BT_PI" EVO_DISTILL_EVO="$EVO" EVO_DISTILL_TIMEOUT=60 \
+EVO_QUEUE_MIN_WARM_MIN=0 EVO_DISTILL_PI="$BT_PI" EVO_DISTILL_EVO="$EVO" EVO_DISTILL_TIMEOUT=60 \
 EVO_DISTILL_TIMEOUT_PER_100KB=0 EVO_DISTILL_POLL=0.2 \
   "$EVO_ROOT/ops/bin/evo-distill.sh" --session zz-bt-sentinel >/dev/null 2>&1
 grep -q 'done zz-bt-sentinel — DISTILL_OK 1$' "$EVO_ROOT/ops/log/distill.log" \

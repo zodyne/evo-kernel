@@ -933,6 +933,14 @@ const cmds = {
     const limit = Number(argGet(args, '--limit') || 0);
     // 静默期：未见 SessionEnd 的会话，transcript 多久没动才算「结束了」。0 = 关闭（smoke 用）。
     const quietMs = Number(argGet(args, '--quiet-min') || process.env.EVO_QUEUE_QUIET_MIN || 30) * 60000;
+    // 硬底（与 ended 无关）：transcript 刚动过就不入队。0 = 关闭（smoke 用）。
+    // 2026-12-11 实测到的故障：pi 的 `session_shutdown` 在 /reload 时也触发（reason="reload"），
+    // 扩展不看 reason 就登记 hook-session-end → 活着的会话被写成 ended:true；而静默期判据是
+    // `if (!ended && 很新) continue` —— ended=true **绕过**静默期，于是该会话当场被蒸馏 +
+    // mark-distilled，**剩下的内容永不再蒸**（本会话 01:39 被判 ended、01:47 被蒸，之后两小时
+    // 的审查全丢）。全库扫出 24 个同形状会话（登记时刻比 transcript 末条早 10 分钟~3 天）。
+    // 这一层是「任何来源的过早 ended」的兜底：宁可晚 5 分钟，不可蒸半截。
+    const minWarmMs = Number(argGet(args, '--min-warm', process.env.EVO_QUEUE_MIN_WARM_MIN ?? 5)) * 60000;
     const bySession = new Map(); // 同 session 多次登记取最后一条（distilled 回写后仍为单行）
     try {
       for (const line of fs.readFileSync(SESSION_REFS, 'utf8').split('\n')) {
@@ -950,6 +958,7 @@ const cmds = {
       // ② mark-distilled 回写后剩余部分永不再蒸。ended=true（SessionEnd 到过）即可立刻入队——
       // 这保住了 SessionEnd 触发器压缩腐烂窗口的效果；没等到 SessionEnd 的，用 mtime 静默期
       // 当「会话已结束」的代理判据（内核问不到 harness 会话状态，这是可得的最好近似）。
+      if (minWarmMs > 0 && Date.now() - st.mtimeMs < minWarmMs) continue;
       if (!j.ended && Date.now() - st.mtimeMs < quietMs) continue;
       if (st.size < minBytes) continue;
       out.push(`${j.session}\t${j.transcript}\t${j.harness || 'claude'}\t${st.size}`);
