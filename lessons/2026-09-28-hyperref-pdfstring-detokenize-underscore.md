@@ -51,3 +51,4 @@ related: [latex-detokenize-unusable-in-section-titles, xelatex-section-math-hype
 - 与 `xelatex-section-math-hyperref-texorpdfstring`（数学 token / `removing 'math shift'`，修法是 `\texorpdfstring`）是不同 token、不同修法。
 - 切片里警告文本被截断为 `removing 'sub…'`；“subscript” 的归因来自同一次修复只涉及 `_`（修完警告清零），未另做最小复现。
 - 同会话已落一条原始 capture（`inbox/capture-2026-09-24-06-17-35-612-xt0y.md`）覆盖同类现象，curate 时可合并处理。
+- 收尾自检比逐页目视可靠：`pdftotext out.pdf - | rg '\\'` 会直接列出残留的字面反斜杠（2026-09-24 wtr10 实测：人工核了 32 页仍漏掉一处 `gate\_m`）。

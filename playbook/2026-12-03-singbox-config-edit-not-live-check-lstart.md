@@ -17,7 +17,7 @@ source: session:01a23981-5ef5-7415-9012-b9bca40d73e5
 last_verified: 2026-12-03
 superseded_by: null
 schema_version: 1
-related: [singbox-config-doc-validate-with-real-check, launchd-list-print-diagnose-job]
+related: [singbox-config-doc-validate-with-real-check]
 ---
 
 # 改配置文件 ≠ 已生效：先比进程启动时间与配置 mtime，再谈规则效果
