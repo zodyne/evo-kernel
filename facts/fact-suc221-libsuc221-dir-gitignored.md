@@ -1,7 +1,7 @@
 ---
 id: fact-suc221-libsuc221-dir-gitignored
 type: fact
-status: candidate
+status: validated
 scope: project:suc221
 domain: git
 tags: [suc221, gitignore, libsuc221, faf-offline, version-control-blindspot]
