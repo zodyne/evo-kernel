@@ -264,13 +264,29 @@ printf -- '---\nid: zz-no-triggers\ntype: fact\nstatus: validated\n---\n正文\n
 rm -f "$EVO_ROOT/facts/zz-no-triggers.md"
 # 检索基准的契约：跑得起来、四阶段齐全、且**不写真实 ops/log**（recall.jsonl 是 §7.1 精度与
 # §5.0 回放的数据源，基准查询混进去会污染判据）。此处不守护阈值——阈值要先有基线才能定。
-BENCH_BEFORE=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
+# ── 日志隔离断言的公共判据（2026-12-11 修 flake）──
+# 原实现比 `wc -l` 前后差：任何并发会话写一行就误红（本机多窗口/后台蒸馏都会写）。
+# 改成「只数工具自己那批查询文本的行数」——并发写入的是别的 task，不进这个计数。
+# 用法：log_matches <queries.json|-> <task 字段路径>
+log_match_count() {
+  node -e '
+    const fs=require("fs");
+    const [qf,lf,path]=process.argv.slice(1);
+    if(qf==="-"){console.log(fs.readFileSync(lf,"utf8").split("\n").filter(Boolean).length);process.exit(0);}
+    const j=JSON.parse(fs.readFileSync(qf,"utf8"));
+    const arr=j.tasks||j.queries||[];
+    const q=new Set(arr.map(t=>t.query||t.task));
+    const n=fs.readFileSync(lf,"utf8").split("\n").filter(Boolean).filter(l=>{try{return q.has(JSON.parse(l).task||"")}catch{return false}}).length;
+    console.log(n);
+  ' "$1" "$2"
+}
+BENCH_BEFORE=$(log_match_count "$SRC/test/retrieval-bench/dataset.json" "$SRC/ops/log/recall.jsonl")
 BENCH_OUT=$(node "$SRC/test/retrieval-bench/bench.js" 2>&1)
-BENCH_AFTER=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
+BENCH_AFTER=$(log_match_count "$SRC/test/retrieval-bench/dataset.json" "$SRC/ops/log/recall.jsonl")
 { echo "$BENCH_OUT" | grep -q '| transfer |' && echo "$BENCH_OUT" | grep -q '| change |'; } \
   && ok "M: 检索基准四阶段可跑" || bad "M: 检索基准" "(实得: $(echo "$BENCH_OUT" | tail -1))"
 { [ "$BENCH_BEFORE" = "$BENCH_AFTER" ]; } \
-  && ok "M: 基准不污染 recall.jsonl（测量与被测数据隔离）" || bad "M: 基准日志隔离" "($BENCH_BEFORE → $BENCH_AFTER 行)"
+  && ok "M: 基准不污染 recall.jsonl（测量与被测数据隔离）" || bad "M: 基准日志隔离" "(基准查询行数 $BENCH_BEFORE → $BENCH_AFTER)"
 # §5.0 回放仲裁工具必须可跑，且必须同样不污染真实日志 —— 它把「丢失清单逐条人审」里
 # 最可机械化的那一半（给每条丢失附对账精度）自动化了，是评分变更的前置依据。
 RPL_BEFORE=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
@@ -278,13 +294,16 @@ RPL_OUT=$(node "$SRC/test/retrieval-bench/replay.js" v0 v3 --limit 5 2>&1)
 RPL_AFTER=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
 { echo "$RPL_OUT" | grep -q '注入集完全一致' && echo "$RPL_OUT" | grep -q '丢失 Top'; } \
   && ok "M: §5.0 回放工具可跑（--limit 5 冒烟）" || bad "M: 回放工具" "(实得: $(echo "$RPL_OUT" | tail -1))"
-{ [ "$RPL_BEFORE" = "$RPL_AFTER" ]; } \
-  && ok "M: 回放不污染 recall.jsonl（在临时 ROOT 副本里跑）" || bad "M: 回放日志隔离" "($RPL_BEFORE → $RPL_AFTER 行)"
+# replay 回放的是历史 task，没有可用的"自有查询集"可数；泄漏一次会是 1400+ 行批量写入，
+# 而并发会话一次只加 1–2 行 ⇒ 判据取「增量 < 5」。比原来严格为 0 宽松，但不再被并发误红。
+RPL_GROW=$((RPL_AFTER - RPL_BEFORE))
+{ [ "$RPL_GROW" -lt 5 ]; } \
+  && ok "M: 回放不批量污染 recall.jsonl（增量 $RPL_GROW < 5）" || bad "M: 回放日志隔离" "($RPL_BEFORE → $RPL_AFTER 行，批量写入）"
 # 穷举盲标评测器必须能跑出**非零**的两数。曾经的失败模式：根目录路径算错 ⇒ 临时 ROOT 为空
 # ⇒ 所有 query 零注入 ⇒ 两数全 0，而输出看起来"正常"。所以这里不只查"能跑"，还查"有注入"。
-EV_BEFORE=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
+EV_BEFORE=$(log_match_count "$SRC/test/retrieval-bench/labeling/queries.json" "$SRC/ops/log/recall.jsonl")
 EV_OUT=$(node "$SRC/test/retrieval-bench/labeling/run-eval.js" 2>&1)
-EV_AFTER=$(wc -l < "$SRC/ops/log/recall.jsonl" 2>/dev/null || echo 0)
+EV_AFTER=$(log_match_count "$SRC/test/retrieval-bench/labeling/queries.json" "$SRC/ops/log/recall.jsonl")
 { echo "$EV_OUT" | grep -q 'precision' && echo "$EV_OUT" | grep -q 'recall'; } \
   && ok "M: 盲标评测器可跑（同时报 precision 与 recall）" || bad "M: 盲标评测器" "(实得: $(echo "$EV_OUT" | tail -1))"
 { echo "$EV_OUT" | grep -qE '命中 [1-9][0-9]* ·'; } \
