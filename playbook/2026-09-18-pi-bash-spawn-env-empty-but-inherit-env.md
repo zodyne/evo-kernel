@@ -1,7 +1,7 @@
 ---
 id: pi-bash-spawn-env-empty-but-inherit-env
 type: fact
-status: candidate
+status: validated
 scope: global
 domain: pi
 tags: [pi, bash-tool, env, inheritEnv, spawn, bundle-grep]
