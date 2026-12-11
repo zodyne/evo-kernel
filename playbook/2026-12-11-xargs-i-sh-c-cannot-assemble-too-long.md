@@ -1,7 +1,7 @@
 ---
 id: xargs-i-sh-c-cannot-assemble-too-long
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: macos-shell
 tags: [xargs, macos, bsd, ripgrep, pipeline, silent-failure]

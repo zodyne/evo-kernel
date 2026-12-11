@@ -1,7 +1,7 @@
 ---
 id: claude-subagent-transcripts-flat-under-subagents-dir
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [claude-code, subagent, transcript, jsonl, corpus, rg, provenance]

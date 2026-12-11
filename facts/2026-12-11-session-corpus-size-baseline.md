@@ -1,7 +1,7 @@
 ---
 id: session-corpus-size-baseline
 type: fact
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [session-corpus, jsonl, scale, pi, claude-code]

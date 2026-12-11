@@ -1,7 +1,7 @@
 ---
 id: candidate-review-source-uuid-on-disk
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: verification
 tags: [evo-kernel, candidate, 复核, corpus, provenance, rg]

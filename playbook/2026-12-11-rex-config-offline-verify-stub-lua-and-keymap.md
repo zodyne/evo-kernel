@@ -1,7 +1,7 @@
 ---
 id: rex-config-offline-verify-stub-lua-and-keymap
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: rex
 tags: [rex, init-lua, bindings, actions, jq, offline-verification]

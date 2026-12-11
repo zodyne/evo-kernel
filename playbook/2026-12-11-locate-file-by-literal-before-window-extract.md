@@ -1,7 +1,7 @@
 ---
 id: locate-file-by-literal-before-window-extract
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [rg, ripgrep, jsonl, transcript, corpus, provenance, false-negative]

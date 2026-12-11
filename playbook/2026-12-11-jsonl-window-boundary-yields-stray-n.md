@@ -1,7 +1,7 @@
 ---
 id: jsonl-window-boundary-yields-stray-n
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [ripgrep, rg, jsonl, transcript, quote, escaping]

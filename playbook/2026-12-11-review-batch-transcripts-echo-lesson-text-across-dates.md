@@ -1,7 +1,7 @@
 ---
 id: review-batch-transcripts-echo-lesson-text-across-dates
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [evo-kernel, candidate, 复核, corpus, contamination, rg, session-jsonl]

@@ -1,7 +1,7 @@
 ---
 id: rex-keep-open-pane-state-via-capture
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: rex
 tags: [rex, pane, capture, interactive-auth, keep-open, hidden-input]

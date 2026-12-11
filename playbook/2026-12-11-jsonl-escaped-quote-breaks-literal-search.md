@@ -1,7 +1,7 @@
 ---
 id: jsonl-escaped-quote-breaks-literal-search
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [rg, ripgrep, jsonl, transcript, json-escape, 引文核对, provenance]

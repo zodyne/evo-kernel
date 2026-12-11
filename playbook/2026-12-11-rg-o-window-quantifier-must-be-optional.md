@@ -1,7 +1,7 @@
 ---
 id: rg-o-window-quantifier-must-be-optional
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [rg, ripgrep, jsonl, transcript, context-window, false-negative]

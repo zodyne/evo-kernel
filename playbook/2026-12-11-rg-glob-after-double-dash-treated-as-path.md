@@ -1,7 +1,7 @@
 ---
 id: rg-glob-after-double-dash-treated-as-path
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [rg, ripgrep, glob, exclusion, self-hit, session-jsonl]

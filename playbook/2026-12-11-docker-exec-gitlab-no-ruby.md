@@ -1,7 +1,7 @@
 ---
 id: docker-exec-gitlab-no-ruby
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: gitlab
 tags: [gitlab, docker, omnibus, ruby, gitlab-rails-runner, docker-cp]

@@ -1,7 +1,7 @@
 ---
 id: pointcloud-snr-per-range-segment-floor
 type: fact
-status: candidate
+status: validated
 scope: project:afm761-dev
 domain: radar-pointcloud-analysis
 tags: [afm761, snr, cfar, threshold, detection-rate, pointcloud]

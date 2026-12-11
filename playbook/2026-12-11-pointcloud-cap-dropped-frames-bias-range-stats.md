@@ -1,7 +1,7 @@
 ---
 id: pointcloud-cap-dropped-frames-bias-range-stats
 type: lesson
-status: candidate
+status: validated
 scope: project:afm761-dev
 domain: radar-pointcloud-analysis
 tags: [afm761, pointcloud, cap, capDropped, rmax, detection-rate, statistics-bias]

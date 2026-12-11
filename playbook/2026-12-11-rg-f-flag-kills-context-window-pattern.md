@@ -1,7 +1,7 @@
 ---
 id: rg-f-flag-kills-context-window-pattern
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: forensics
 tags: [rg, ripgrep, fixed-strings, context-window, false-negative, jsonl]

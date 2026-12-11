@@ -1,7 +1,7 @@
 ---
 id: claude-mcp-get-status-authority
 type: lesson
-status: candidate
+status: validated
 scope: global
 domain: mcp
 tags: [mcp, claude-code, oauth, status, diagnostics, craft]
