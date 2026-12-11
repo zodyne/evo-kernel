@@ -266,6 +266,16 @@ $ git log --oneline origin/main -- 2026-08-14-181459-vpn-shell.txt | wc -l  → 
 5. **守不住的那一半**：`doctor` 第 19 项只能守「不再进入」，守不住「已在历史里」——
    所以它和本步是**互补**的，不是替代。
 
+**5 条讲什么**（id 已只读校验、`triggers` 齐全，`curate` 会一次过校验）：
+
+| id | 一句话 |
+|---|---|
+| `audit-ingested-entries-zone-follows-claim-truth-not-citation-runnability` | 审已入库条目时 zone 看**主张真值**，不看**引用能否重跑** |
+| `snapshot-claims-about-other-repos-must-be-rechecked-against-current-head` | 别仓快照类断言必须回目标仓**当前 HEAD** 复核 |
+| `distillation-count-is-not-independent-evidence-count` | 「条数」≠「独立证据数」（33 秒并行族 ⇒ 12 条的独立来源 ≈2） |
+| `gate-self-hit-when-documentation-describes-the-violation` | 闸门自命中第二形态：文档在**描述**违规时也中招 |
+| `purge-file-from-published-git-history-procedure` | 已发布历史清除的 4 个坑（含漏清 `refs/original` 会以为没清掉） |
+
 ### 2026-09-18 本轮修了什么（防止重复发现）
 
 **驱动器三个真缺陷**（都有对照数据）——这三个曾让单条会话白烧一整轮额度：
