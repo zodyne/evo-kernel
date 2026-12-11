@@ -123,8 +123,15 @@ const byLen = (rs) => {
   for (const r of rs) { const k = r.len < 30 ? '短(<30)' : r.len < 100 ? '中(30-100)' : '长(>100)'; g[k][0] += r.lost.length; g[k][1] += r.b.length; }
   return g;
 };
-console.log('\n按查询长度（丢失实例 / B 侧注入实例）：');
-for (const [k, [l, kept]] of Object.entries(byLen(rows))) console.log(`  ${k.padEnd(12)} 丢失 ${String(l).padStart(4)} / 保留 ${String(kept).padStart(5)}`);
+console.log('\n按查询长度（丢失实例 / 新增实例 / B 侧注入实例）：');
+// 新增也按长度分组：只看丢失会漏掉「放宽召回」的代价 —— 长 prompt 上的新增正是过度注入的高发区。
+const byLenAdded = (rs) => {
+  const g = { '短(<30)': 0, '中(30-100)': 0, '长(>100)': 0 };
+  for (const r of rs) { const k = r.len < 30 ? '短(<30)' : r.len < 100 ? '中(30-100)' : '长(>100)'; g[k] += r.added.length; }
+  return g;
+};
+const and_ = byLenAdded(rows);
+for (const [k, [l, kept]] of Object.entries(byLen(rows))) console.log(`  ${k.padEnd(12)} 丢失 ${String(l).padStart(4)} / 新增 ${String(and_[k]).padStart(4)} / 保留 ${String(kept).padStart(5)}`);
 
 console.log(`\n**丢失 Top（附对账精度）**`);
 for (const [id, n] of tally(lostAll).slice(0, 20)) console.log(`  ${String(n).padStart(3)}× ${id}\n       → ${verdict(id)}`);

@@ -485,11 +485,17 @@ function govWeight(e) {
 //   v1  cover = hits / max(|phrase|, FLOOR)     —— 压掉碎片 trigger 的虚高
 //   v2  cover = Σidf(hit) / Σidf(phrase)        —— 压掉通用词（结果/文件/数据）的伪相关
 //   v3  v1 + v2 叠加
+//   v5  cover = hits / min(|phrase|, CAP)       —— 治「trigger 写越长越难召回」（2026-12-11 配）。
+//       与 v1 方向相反：v1 是**下限**（压碎片 trigger 的虚高），v5 是**上限**（补偿长句被自身长度稀释）。
+//       动机实测：232 条新提案的 triggers 是 40–80 字整句 → 20–40 个 bigram，用户改写只共享 2–6 个
+//       → cover 0.05–0.20，压不过阈值 0.25；而原句当查询能命中。四个口语化样本只中 1 个。
+//       证据与仲裁见 labeling/FINDINGS.md 第五轮 + replay.js v0 vs v5。
 // 缺陷背景（2026-07-28 实测）：cover 按短语自身长度归一 → trigger 写得越具体越难召回。
 // 实例：目标条目命中 2 词得 0.143 被过滤；噪声条目仅命中 1 词（"结果"，trigger 只有 4 个
 // bigram）得 0.250 通过。命中更多的输给命中更少的，激励方向是反的。
 const SCORING = process.env.EVO_SCORING || 'v0';
 const PHRASE_FLOOR = Number(process.env.EVO_PHRASE_FLOOR || 8);
+const PHRASE_CAP = Number(process.env.EVO_PHRASE_CAP || 12);
 // v4：triggers 通道的最少命中 term 数（见 makeCover 上方注释）
 const MIN_TRIG_HITS = SCORING === 'v4' ? Number(process.env.EVO_MIN_TRIG_HITS || 2) : 1;
 
@@ -510,12 +516,15 @@ function buildIdf(entries) {
 function makeCover(entries) {
   const idf = SCORING === 'v2' || SCORING === 'v3' ? buildIdf(entries) : null;
   const floored = SCORING === 'v1' || SCORING === 'v3';
+  const capped = SCORING === 'v5';
   return (taskT, phraseT) => {
     if (!phraseT.size) return 0;
     if (!idf) {
       let hit = 0;
       for (const t of phraseT) if (taskT.has(t)) hit++;
-      return hit / (floored ? Math.max(phraseT.size, PHRASE_FLOOR) : phraseT.size);
+      const den = capped ? Math.min(phraseT.size, PHRASE_CAP)
+        : (floored ? Math.max(phraseT.size, PHRASE_FLOOR) : phraseT.size);
+      return hit / den;
     }
     let num = 0, den = 0;
     for (const t of phraseT) { const w = idf(t); den += w; if (taskT.has(t)) num += w; }

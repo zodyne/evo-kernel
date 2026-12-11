@@ -56,6 +56,31 @@ for (const f of ['SCHEMA.md', 'package.json']) {
 fs.mkdirSync(path.join(tmp, 'ops', 'log'), { recursive: true });
 fs.symlinkSync(path.join(SRC, 'node_modules'), path.join(tmp, 'node_modules'), 'dir');
 
+// 受控对照（EVO_EVAL_ONLY_LABELED=1）：把临时 ROOT 剪到**只含被标注过的那批条目**。
+// 为什么需要：本集标注只覆盖 2026-09-14 的 76 条，而库已长到 700+。`wrong = 注入了非 relevant 的条目`
+// 会把「注入了今天新增的、标注集里没有的条目」一律记成误投 —— 于是任何**放宽召回**的变体都被
+// 系统性判负，比较的是库的增长而不是评分改动。剪枝后两侧看到同一个小库，才是评分改动的对照。
+// ⚠ 它只用于「变体之间」的相对比较；绝对质量仍以不剪枝的全库跑法为准（那才是真实系统的行为）。
+if (process.env.EVO_EVAL_ONLY_LABELED === '1') {
+  const keep = new Set();
+  for (const L of Object.values(labels)) {
+    for (const x of [...(L.relevant || []), ...(L.borderline || [])]) keep.add(x);
+  }
+  let pruned = 0;
+  for (const zone of ['playbook', 'facts', 'episodes', 'principles', 'lessons']) {
+    const dir = path.join(tmp, zone);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith('.md')) continue;
+      const txt = fs.readFileSync(path.join(dir, f), 'utf8');
+      const m = txt.match(/^id:\s*(.+)$/m);
+      if (!m || !keep.has(m[1].trim())) { fs.unlinkSync(path.join(dir, f)); pruned++; }
+    }
+  }
+  execFileSync(path.join(tmp, 'bin/evo'), ['index', 'rebuild'], { env: { ...process.env, EVO_ROOT: tmp }, encoding: 'utf8' });
+  console.log(`# 受控对照：临时 ROOT 已剪枝（保留 ${keep.size} 个被标注 id，删 ${pruned} 个文件）`);
+}
+
 const injectedNow = (task) => {
   try {
     const out = execFileSync(path.join(tmp, 'bin/evo'), ['recall', '--task', task, '--budget', '1500'], {
