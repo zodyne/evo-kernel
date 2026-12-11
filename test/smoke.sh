@@ -950,6 +950,22 @@ PY
 { grep -q '并行启动' "$EVO_ROOT/ops/log/distill.log" && ! [ -d "$EVO_ROOT/ops/log/.distill.lock" ]; } \
   && ok "L: 并行轮记边且锁已释放" || bad "L: 并行轮边界/锁" "(缺『并行启动』或有锁残留)"
 
+# 哨兵容错：模型会把完成哨兵包进反引号/加粗（2026-12-11 实测 01a23565 的 .out 末行是
+# `` `DISTILL_OK 1` ``），而判据是 `^DISTILL_OK` → 判 fail 重跑一轮，提案其实已经写完。
+# 这里用会输出反引号包裹版哨兵的假 pi，断言它必须被判成功。
+rm -rf "$EVO_ROOT/ops/log/.distill.lock"; rm -f "$EVO_ROOT"/ops/log/.distill-*.out
+BT_PI="$TMP/fake-pi-bt.sh"
+printf '#!/usr/bin/env bash\necho "\\`DISTILL_OK 1\\`"\n' > "$BT_PI"; chmod +x "$BT_PI"
+head -c 3000 /dev/zero | tr '\0' 'x' > "$TMP/bt.jsonl"
+"$EVO" session-end --session "$TMP/bt.jsonl" --id "zz-bt-sentinel" >/dev/null 2>&1
+EVO_DISTILL_PI="$BT_PI" EVO_DISTILL_EVO="$EVO" EVO_DISTILL_TIMEOUT=60 \
+EVO_DISTILL_TIMEOUT_PER_100KB=0 EVO_DISTILL_POLL=0.2 \
+  "$EVO_ROOT/ops/bin/evo-distill.sh" --session zz-bt-sentinel >/dev/null 2>&1
+grep -q 'done zz-bt-sentinel — DISTILL_OK 1$' "$EVO_ROOT/ops/log/distill.log" \
+  && ok "L: 反引号包裹的 DISTILL_OK 仍判成功" \
+  || bad "L: 哨兵容错" "(包成反引号即判 fail → 白跑一轮)"
+rm -rf "$EVO_ROOT/ops/log/.distill.lock"
+
 # 源码卫生：`$VAR` 紧跟多字节字符会被 bash **吞进变量名**（set -u 下报 unbound，
 # 且报错里的变量名是断字节、连 python 都解不出来）。本仓库到处是中文，全角标点紧跟在变量
 # 后面是高频写法 —— 2026-09-18 一天内踩了三次（本文件自己的 bad 分支、evo-distill.sh、

@@ -250,7 +250,8 @@ session_id：${SID}
    - 一条提案一个原子主张，禁止把多条揉进一个文件；失败教训与成功经验同等蒸馏。
    **没有够硬的证据就不写提案——宁可零产出，不要编造。**
 
-5. 最后一行输出：\`DISTILL_OK <实际写出的提案数>\`（被查重跳过的不计入）
+5. 最后一行原样输出 \`DISTILL_OK <实际写出的提案数>\`（被查重跳过的不计入）。
+   **不要**加反引号、星号、代码块或任何前后缀 —— 它就是完成哨兵，包住会被判成没写完。
 
 禁止：运行 \`${EVO} curate\`（入库必须人审）；修改 ops/proposals/ 与 ops/log/ 以外的任何文件；git commit / git push。"
 
@@ -291,12 +292,15 @@ session_id：${SID}
   # 哨兵是提示词里约定的完成契约（最后一行 `DISTILL_OK <n>`），而 rc 会被看门狗的超时 kill
   # 打脏：01a099a8 被杀成 rc=137，同一份 .out 里却有完整的 `DISTILL_OK 6` —— 只按 rc 判会把
   # 一份**已经做完**的蒸馏丢回队列重跑（catalog 的 DUP 只挡重复入库，挡不住重算的额度）。
-  # 匹配 "^DISTILL_OK <n>" 而非裸词：提示词自身含该词，避免回显类输出造成假阳性。
-  if grep -qE '^DISTILL_OK [0-9]+' "$OUT" 2>/dev/null; then
+  # 匹配行首哨兵而非裸词：提示词自身含该词，避免回显类输出造成假阳性。
+  # 行首容忍 `* > 空白（模型爱把哨兵包进反引号/加粗/引用块）：2026-12-11 实测 01a23565 的 .out
+  # 末尾是 `` `DISTILL_OK 1` ``，`^DISTILL_OK` 匹配不到 → 判 fail 重跑一轮，而提案已经写完。
+  # 数字锚点仍在，所以回显提示词里 `DISTILL_OK <n>` 的占位符不会造成假阳性。
+  if grep -qE '^[[:space:]`*>]*DISTILL_OK[[:space:]]+[0-9]+' "$OUT" 2>/dev/null; then
     "$EVO" mark-distilled --ids "$SID" >/dev/null 2>&1
     # DUP 行留档：查重跳过的主张也是信息（可能该去补强已有条目），别随 .out 一起删掉
     DUPS=$(grep -o '^DUP .*' "$OUT" | sed 's/^/  /')
-    log "done $SID — $(grep -o 'DISTILL_OK.*' "$OUT" | tail -1)${DUPS:+ | 查重跳过 $(printf '%s' "$DUPS" | grep -c .) 条}"
+    log "done $SID — $(grep -oE 'DISTILL_OK[[:space:]]+[0-9]+' "$OUT" | tail -1)${DUPS:+ | 查重跳过 $(printf '%s' "$DUPS" | grep -c .) 条}"
     [ -n "$DUPS" ] && printf '%s\n' "$DUPS" >> "$LOG"
     rm -f "$OUT"
     DONE=$((DONE + 1))
